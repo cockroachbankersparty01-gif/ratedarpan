@@ -1,4 +1,6 @@
-# RateDarpan
+# ByajLab
+
+Mera Mool Dhan
 
 Tracks bank deposit and loan rates in India. Every day, a GitHub job reads each bank's published rates from public rate pages, uses Gemini where a table needs interpreting, saves them in `rates.json` and republishes the site.
 

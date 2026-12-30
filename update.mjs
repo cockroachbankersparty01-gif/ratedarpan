@@ -8,7 +8,7 @@ const KEY = process.env.GEMINI_API_KEY;
 const MODELS = (process.env.GEMINI_MODEL || 'gemini-3.8-flash,gemini-3.5-flash-lite').split(',');
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const FILE = new URL('./rates.json', import.meta.url);
-const UA = 'RateDarpanBot/1.0 (+https://github.com/cockroachbankersparty01-gif/ratedarpan)';
+const UA = 'ByajLabBot/1.0 (+https://github.com/cockroachbankersparty01-gif/ratedarpan)';
 const BIG = 1; // a jump of more than 1 point must be seen on two runs before it is accepted
 if (!KEY) { console.error('GEMINI_API_KEY is missing.'); process.exit(1); }
 
@@ -45,7 +45,7 @@ async function allowed(url) { // follows the site's robots.txt rules for all bot
         for (const line of (await r.text()).split('\n')) {
           const m = line.replace(/#.*/, '').match(/^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i); if (!m) continue;
           const k = m[1].toLowerCase();
-          if (k === 'user-agent') mine = (last === k && mine) || m[2] === '*' || /ratedarpanbot/i.test(m[2]);
+          if (k === 'user-agent') mine = (last === k && mine) || m[2] === '*' || /byajlabbot/i.test(m[2]);
           else if (mine && m[2] && (k === 'allow' || k === 'disallow')) rules.push([k === 'allow', m[2]]);
           last = k;
         }

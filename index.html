@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RateDarpan</title>
-<meta name="claude:search" content="RateDarpan is a bank interest rate tracker for India covering fixed deposits and home, car, personal, education and property loans. Compare lenders, star them, log rate changes, work out FD maturity or loan EMI, and track your own deposits and loans. Phone-app style with a dark glowing header, glass cards and a floating tab bar. Also: FD calculator, EMI calculator, loan rate comparison.">
-<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="RateDarpan">
+<title>ByajLab</title>
+<meta name="claude:search" content="ByajLab is a bank interest rate tracker for India covering fixed deposits and home, car, personal, education and property loans. Compare lenders, star them, log rate changes, work out FD maturity or loan EMI, and track your own deposits and loans. Phone-app style with a navy and teal header, glass cards and a floating tab bar. Also: FD calculator, EMI calculator, loan rate comparison.">
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="ByajLab">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#0e0e11);--card:light-dark(#fff,#1a1a1f);--ink:light-dark(#141417,#f4f4f6);--mute:light-dark(#5d5d68,#a5a5b0);--line:light-dark(#e4e4e8,#2c2c33);--hot:light-dark(#d43a2c,#ff7567);--btn:light-dark(#141417,#f4f4f6);--btnink:light-dark(#fff,#141417)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f9,#0a1828);--card:light-dark(#fff,#122740);--ink:light-dark(#0f2744,#eef4f9);--mute:light-dark(#526274,#a3b4c6);--line:light-dark(#dce4ec,#24405e);--hot:light-dark(#0b7a70,#2cc5b5);--err:light-dark(#b3261e,#ff9d92);--btn:light-dark(#0f2744,#e8f1f8);--btnink:light-dark(#fff,#0f2744)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:112px}
@@ -14,7 +14,7 @@ h1,h2,p{margin:0}h1,h2{font-size:22px;line-height:1.2;font-weight:700}
 small,.s{font-size:14px;color:var(--mute)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
-:focus-visible{outline:3px solid #ff7567;outline-offset:2px}
+:focus-visible{outline:3px solid #2cc5b5;outline-offset:2px}
 .w{max-width:1040px;margin:auto;padding-inline:max(16px,3vw)}
 .big{font-size:48px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere}
 [hidden]{display:none!important}
@@ -29,19 +29,19 @@ input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:1
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{color:#fff;background:radial-gradient(60% 70% at 8% 0,#8a2f2599,transparent),radial-gradient(50% 80% at 96% 40%,#1c4f8a99,transparent),#101014;border-radius:0 0 32px 32px;padding-block:24px}
-header .s{color:#c9c9d2}
+header{color:#fff;background:radial-gradient(70% 70% at 4% 0,#0f948880,transparent),radial-gradient(60% 80% at 100% 50%,#1d4f8566,transparent),#0f2744;border-radius:0 0 32px 32px;padding-block:24px}
+header .s{color:#c3d0dd}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
-.top .seg{background:#ffffff1f}header .seg [aria-pressed=true]{background:#fff;color:#141417}
+.top .seg{background:#ffffff1f}header .seg [aria-pressed=true]{background:#fff;color:#0f2744}
 .glass{background:#ffffff14;border:1px solid #ffffff2e;border-radius:24px;padding:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 40px #0006}
 .hero{display:grid;gap:24px}.hero .big{margin:8px 0}
-#bars{display:flex;align-items:end;gap:2px;height:96px}#bars i{flex:1;background:#ffffff4d;border-radius:3px 3px 0 0}#bars i.b{background:#ff7567}
+#bars{display:flex;align-items:end;gap:2px;height:96px}#bars i{flex:1;background:#ffffff4d;border-radius:3px 3px 0 0}#bars i.b{background:#2cc5b5}
 @media(min-width:680px){.hero{grid-template-columns:2fr 3fr;align-items:end}#bars{height:136px;gap:4px}}
-.repo{margin-top:16px}.brand{display:flex;align-items:center;gap:8px}#logo svg{display:block;width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #ffffff2e}
-#prod{margin-bottom:16px}#prod button{color:#fff;border-color:#ffffff40}#prod [aria-pressed=true]{background:#fff;color:#141417}
+.repo{margin-top:16px}.brand{display:flex;align-items:center;gap:8px}#title span{font-weight:400;color:#4fd6c7}#tag{font-size:13px;line-height:1.2;color:#c3d0dd}#logo svg{display:block;width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 1px #ffffff2e}
+#prod{margin-bottom:16px}#prod button{color:#fff;border-color:#ffffff40}#prod [aria-pressed=true]{background:#fff;color:#0f2744}
 </style>
 <header><div class="w">
- <div class="top"><div class="brand"><span id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="a" cx=".08" cy="0" r=".85"><stop stop-color="#8a2f25"/><stop offset="1" stop-color="#8a2f25" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="1" cy=".55" r=".8"><stop stop-color="#1c4f8a"/><stop offset="1" stop-color="#1c4f8a" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" fill="#101014"/><rect width="512" height="512" fill="url(#a)"/><rect width="512" height="512" fill="url(#b)"/><g fill="#fff"><rect x="112" y="216" width="80" height="88" rx="20"/><rect x="216" y="160" width="80" height="144" rx="20"/></g><rect x="320" y="96" width="80" height="208" rx="20" fill="#ff7567"/><g opacity=".32"><rect x="112" y="328" width="80" height="40" rx="20" fill="#fff"/><rect x="216" y="328" width="80" height="64" rx="20" fill="#fff"/><rect x="320" y="328" width="80" height="88" rx="20" fill="#ff7567"/></g></svg></span><h1 id="title">RateDarpan</h1></div><div class="seg" id="mode" role="group" aria-label="Depositor type"><button data-v="g">General</button><button data-v="s">Senior</button></div></div>
+ <div class="top"><div class="brand"><span id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="576 403 780 780" aria-hidden="true"><defs><clipPath id="c"><path d="M1094 793L939 1060V1100H1300V793Z"/></clipPath></defs><rect x="0" y="0" width="1932" height="1932" fill="#0f2744"/><g fill="none" stroke="#2cc5b5" stroke-width="36"><path d="M905.5 545V711L748.2 983.5A39 39 0 0 0 782 1042H893L1055.5 762L1026.5 711V545"/><circle cx="894" cy="848" r="42.3"/><g clip-path="url(#c)"><path d="M1040 737L1182.8 983.5A39 39 0 0 1 1149 1042H860"/></g><circle cx="1048" cy="969" r="42.3"/></g><rect x="869" y="526" width="194" height="36" rx="10" fill="#2cc5b5"/></svg></span><div><h1 id="title">Byaj<span>Lab</span></h1><p id="tag">Mera Mool Dhan</p></div></div><div class="seg" id="mode" role="group" aria-label="Depositor type"><button data-v="g">General</button><button data-v="s">Senior</button></div></div>
  <div id="h-rates"><div class="chips" id="prod" role="group" aria-label="Product"><button data-v="fd">Fixed deposit</button><button data-v="home">Home loan</button><button data-v="car">Car</button><button data-v="personal">Personal</button><button data-v="edu">Education</button><button data-v="lap">Property</button></div><div class="glass hero"><div><p class="s" id="hlab"></p><p class="big" id="hnum"></p><p id="hbank"></p></div><div><div id="bars" role="img"></div><p class="s" id="barcap" style="margin-top:8px"></p></div></div>
  <p class="s repo">RBI repo rate: 6.00%, raised from 5.50% on 4 Dec 2026. Next decision: 5 Feb 2027.</p></div>
  <div id="h-calculator" hidden><div class="glass"><p class="s" id="clab">You get back</p><p class="big" id="cout" style="margin:8px 0"></p><p id="cint" class="s"></p></div></div>
@@ -88,14 +88,14 @@ main{padding-top:24px}
 </main>
 
 <style>
-nav{position:fixed;z-index:5;left:50%;translate:-50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(400px,calc(100% - 32px));display:flex;padding:8px;border-radius:28px;background:light-dark(#ffffffd9,#26262dd9);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 32px #0003}
+nav{position:fixed;z-index:5;left:50%;translate:-50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(400px,calc(100% - 32px));display:flex;padding:8px;border-radius:28px;background:light-dark(#ffffffd9,#17304dd9);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 32px #0003}
 nav button{flex:1;display:grid;justify-items:center;font-size:13px;font-weight:600;border-radius:20px;padding:4px;color:var(--mute)}nav [aria-current=page]{background:var(--btn);color:var(--btnink)}
 dialog{border:0;padding:24px;background:var(--card);color:var(--ink);width:min(520px,100%);max-width:100%;border-radius:32px 32px 0 0;margin:auto auto 0;max-height:88dvh;overflow:auto}@media(min-width:680px){dialog{margin:auto;border-radius:32px}}
 dialog::backdrop{background:#000a}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:12px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:start}th{font-size:14px;color:var(--mute);font-weight:400}
 dialog h3{font-size:16px;margin:24px 0 12px}.hist p{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
-.err{color:var(--hot);font-size:14px}
+.err{color:var(--err);font-size:14px}
 #toast{position:fixed;z-index:9;left:50%;translate:-50%;bottom:112px;background:var(--btn);color:var(--btnink);border-radius:16px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px)}#toast button{font-weight:700;text-decoration:underline;padding:0 8px}
 </style>
 <nav aria-label="Main"><button data-t="rates"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Rates</button><button data-t="calculator"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>Calculator</button><button data-t="deposits"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h2"/></svg>My accounts</button></nav>
@@ -350,7 +350,7 @@ async function del(id){const old=docs.get(id);docs.delete(id);draw();if(local)ke
 function draw(){
  try{localStorage.setItem('fd-prefs',JSON.stringify(S))}catch(e){}
  for(const t of['rates','calculator','deposits']){$('v-'+t).hidden=$('h-'+t).hidden=t!==S.tab}
- $('title').textContent={rates:'RateDarpan',calculator:'Calculator',deposits:'My accounts'}[S.tab];
+ $('title').innerHTML={rates:'Byaj<span>Lab</span>',calculator:'Calculator',deposits:'My accounts'}[S.tab];$('tag').hidden=S.tab!=='rates';
  const loan=S.prod!=='fd';$('mode').hidden=S.tab==='deposits'||(S.tab==='rates'?loan:S.cm==='loan');$('ten').hidden=loan;const have=new Set((loan?L[S.prod].rows:B).map(x=>x.t));$('type').querySelectorAll('button').forEach(b=>b.hidden=!['all','star'].includes(b.dataset.v)&&!have.has(b.dataset.v));if(!['all','star'].includes(S.type)&&!have.has(S.type))S.type='all';
  document.querySelectorAll('nav button').forEach(b=>b.dataset.t===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  for(const k of['mode','ten','type','prod','cm'])$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));
