@@ -323,13 +323,15 @@ let auto=null;
 const ok=v=>typeof v==='number'&&v>0&&v<=40;
 async function fresh(){
  try{const q=await fetch('./rates.json',{cache:'no-cache'});if(!q.ok)return;const j=await q.json();if(!j.by)return;
-  for(const b of B){const e=j.fd?.[b.id];if(!e)continue;for(const m of['g','s'])if(Array.isArray(e[m]))e[m].forEach((v,i)=>{if(i<4&&ok(v))b[m][i]=v});b.at=+e.at||0}
-  for(const k in L)for(const x of L[k].rows){const e=j.loans?.[k]?.[x.id];if(!e)continue;if(ok(e.r))x.r=e.r;x.m=ok(e.m)?e.m:0;x.at=+e.at||0;if(x.at){x.d=show(new Date(x.at));x.x=''}}
+  for(const b of B){const e=j.fd?.[b.id];if(!e)continue;for(const m of['g','s'])if(Array.isArray(e[m]))e[m].forEach((v,i)=>{if(i<4&&ok(v))b[m][i]=v});b.at=+e.at||0;b.src=e.src;b.seen=+e.seen||0}
+  for(const k in L)for(const x of L[k].rows){const e=j.loans?.[k]?.[x.id];if(!e)continue;if(ok(e.r))x.r=e.r;x.m=ok(e.m)?e.m:0;x.at=+e.at||0;x.src=e.src;x.seen=+e.seen||0;if(x.seen){x.d=show(new Date(x.seen));x.x=''}}
   auto=j;draw()}catch(e){}
 }
+const old=b=>auto&&b.id!=='post-office'&&!(b.seen>auto.updated-3*864e5)?', older rate':'';
+const from=b=>{if(!b.src||!/^https:\/\//.test(b.src))return auto?' <b>Not rechecked automatically.</b> Confirm this one with the lender.':'';return` Read on ${show(new Date(b.seen))} from <a href="${esc(b.src)}">${/ratescan/.test(b.src)?'RateScan, which links to the bank\u2019s own rate page':'Paisabazaar'}</a>.`};
 function autoNote(){
  if(!auto)return;const c=auto.checked?.[S.prod];
- $('auto').textContent=c?`Gemini last checked these rates on ${show(new Date(c))}. Automatic readings can be wrong.`:'Automatic checks are on, but this list has not been checked yet.';
+ $('auto').textContent=c?`Last checked automatically on ${show(new Date(c))}. Tap a bank to see where its rate came from.`:'Automatic checks are on, but this list has not been checked yet.';
  if(c){const u=(auto.sources?.[S.prod]||[]).filter(s=>/^https:\/\//.test(s)).slice(0,6);if(u.length)$('src').innerHTML='Sources: '+u.map(s=>{let t='link';try{t=new URL(s).hostname.replace(/^www\./,'')}catch(e){}return`<a href="${esc(s)}">${esc(t)}</a>`}).join(', ')+'.'}
  const h=(auto.changes||[]).filter(x=>x.prod===S.prod).slice(0,8);$('chg').hidden=!h.length;
  $('chgl').innerHTML=h.map(x=>`<p><span>${esc(nameOf(x.bank))}${x.what?', '+esc(x.what):''}<br><small>${show(new Date(+x.at||0))}</small></span><b>${esc(pct(x.old))} to ${esc(pct(x.now))}</b></p>`).join('');
@@ -363,7 +365,7 @@ function loans(){
  const p=L[S.prod],so=p.rows.map(b=>({b,r:lr(S.prod,b)})).sort((x,y)=>x.r-y.r||x.b.n.localeCompare(y.b.n)),lo=so[0].r,hi=so.at(-1).r,ties=so.filter(x=>x.r===lo);
  $('hlab').textContent='Lowest starting rate, '+p.n.toLowerCase();$('hnum').textContent=pct(lo);$('hbank').textContent=ties[0].b.n+(ties.length>1?` and ${ties.length-1} more`:'');
  $('bars').innerHTML=so.map(x=>`<i class="${x.r===lo?'b':''}" style="height:${x.r/hi*100}%"></i>`).join('');$('barcap').textContent=`${so.length} lenders, starting from ${pct(lo)} to ${pct(hi)}`;$('bars').setAttribute('aria-label',$('barcap').textContent);
- $('list').innerHTML=so.filter(x=>pass(x.b)).map(({b,r})=>{const l=llogs(S.prod,b.id)[0];return`<div class="row"><button class="o" data-l="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${TY[b.t]||b.t}${b.m?', up to '+pct(b.m):''}${l?', was '+pct(l[1].old):''}</small></span><span class="r ${r===lo?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
+ $('list').innerHTML=so.filter(x=>pass(x.b)).map(({b,r})=>{const l=llogs(S.prod,b.id)[0];return`<div class="row"><button class="o" data-l="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${TY[b.t]||b.t}${b.m?', up to '+pct(b.m):''}${old(b)}${l?', was '+pct(l[1].old):''}</small></span><span class="r ${r===lo?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
  $('src').innerHTML=p.note;
 }
 function fds(){
@@ -373,7 +375,7 @@ function fds(){
  $('bars').innerHTML=sorted.map(x=>`<i class="${x.r===max?'b':''}" style="height:${x.r/max*100}%"></i>`).join('');
  const low=sorted.at(-1);$('barcap').textContent=`${B.length-1} banks and the post office, from ${pct(max)} down to ${pct(low.r)}`;$('bars').setAttribute('aria-label',$('barcap').textContent);
  const f=sorted.filter(x=>pass(x.b));
- $('list').innerHTML=f.map(({b,r})=>{const l=logs(b.id,S.mode,t)[0];return`<div class="row"><button class="o" data-b="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${b.t}${l?' · was '+pct(l.old):''}</small></span><span class="r ${r===max?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
+ $('list').innerHTML=f.map(({b,r})=>{const l=logs(b.id,S.mode,t)[0];return`<div class="row"><button class="o" data-b="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${b.t}${old(b)}${l?' · was '+pct(l.old):''}</small></span><span class="r ${r===max?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
  $('src').innerHTML='Rates are % a year for deposits under ₹3 crore, as listed by <a href="https://www.paisabazaar.com/fixed-deposit/">Paisabazaar</a> on 23 December 2026.';
 }
 function calc(){
@@ -398,7 +400,7 @@ function lopts(){const o=L[S.lprod].rows.slice().sort((a,b)=>a.n.localeCompare(b
 function lset(){lopts();S.lrate=lr(S.lprod,lender(S.lprod,S.lbank)).toFixed(2);$('lprod').value=S.lprod;$('lrate').value=S.lrate;$('lamt').value=S.lamt;$('lyrs').value=S.lyrs}
 function lsheet(){
  const p=L[S.prod],b=lender(S.prod,loanId);if(!b)return;$('ln').textContent=b.n;$('llab').textContent=p.n+', starting rate';$('lnum').textContent=pct(lr(S.prod,b));
- $('linfo').textContent=(b.m?`Goes up to ${pct(b.m)}, depending on your profile. `:'The source gives no upper limit. ')+'Listed rate: '+b.d+'.'+(b.x?' '+b.x:'');
+ $('linfo').innerHTML=(b.m?`Goes up to ${pct(b.m)}, depending on your profile. `:'This is the lowest published rate. Your offer can be higher. ')+(b.src?'':'Listed rate: '+esc(b.d)+'.'+(b.x?' '+esc(b.x):''))+from(b);
  const h=llogs(S.prod,loanId);$('lhist').innerHTML=h.length?'<h3>Your logged changes</h3>'+h.map(([id,d])=>`<p><span>${show(new Date(d.at))}: ${esc(pct(d.old))} to <b>${esc(pct(d.rate))}</b></span><button class="sec" data-r="${esc(id)}">Remove</button></p>`).join(''):'';
 }
 function deps(){
@@ -413,7 +415,7 @@ function deps(){
 function sheet(){
  const b=byId(openId);$('bn').textContent=b.n;
  $('bt').innerHTML=[1,2,3,0].map(t=>`<tr><td>${t?TN[t]:'Best tenure'}</td><td>${pct(rate(b,'g',t))}</td><td>${pct(rate(b,'s',t))}</td></tr>`).join('');
- $('bx').textContent=b.id==='post-office'?'These rates run to 31 December 2026. The government sets them each quarter, so check for new January rates. Seniors get the same rate here.':'The best rate is often on a special tenure, such as 444 days.';
+ $('bx').innerHTML=(b.id==='post-office'?'These rates run to 31 December 2026. The government sets them each quarter, so check for new January rates. Seniors get the same rate here.':'The best rate is often on a special tenure, such as 444 days.')+(b.id==='post-office'?'':from(b));
  const h=[...docs].filter(([,d])=>d.kind==='rate'&&!d.prod&&d.bank===openId).sort((a,b)=>b[1].at-a[1].at);
  $('hist').innerHTML=h.length?'<h3>Your logged changes</h3>'+h.map(([id,d])=>`<p><span>${show(new Date(d.at))}, ${d.mode==='s'?'senior':'general'}, ${esc(TN[d.ten])}: ${esc(pct(d.old))} to <b>${esc(pct(d.rate))}</b></span><button class="sec" data-r="${esc(id)}">Remove</button></p>`).join(''):'';
 }

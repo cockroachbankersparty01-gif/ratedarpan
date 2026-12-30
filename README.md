@@ -1,6 +1,6 @@
 # RateDarpan
 
-Tracks bank deposit and loan rates in India. Every day, a GitHub job opens a few public rate pages, asks Gemini to read the numbers off them, saves them in `rates.json` and republishes the site.
+Tracks bank deposit and loan rates in India. Every day, a GitHub job reads each bank's published rates from public rate pages, uses Gemini where a table needs interpreting, saves them in `rates.json` and republishes the site.
 
 ## Set up
 
@@ -18,7 +18,8 @@ Never put the key in `index.html` or any other file. Anyone can read a public re
 
 - A rate is only replaced if the new number is printed on one of the pages opened. Otherwise the old rate stays.
 - Pages that a site's robots.txt closes to bots are skipped. The page list is at the top of `update.mjs`.
-- A jump of more than 1 point must show up on two runs in a row before it is accepted.
+- A very large jump must show up on two runs in a row before it is accepted.
+- Lenders that could not be rechecked are marked "older rate" in the app.
 - Every change is listed in the app under "Recent changes".
 
 Automatic readings can still be wrong. Check with the bank before you act on a rate.
