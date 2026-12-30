@@ -23,6 +23,7 @@ const RULES = `Today is ${today}. Use Google Search. Prefer each lender's own we
 Give rates as % a year, as plain numbers such as 7.25. If you cannot find a current figure, return null. Never guess or use memory.
 Return one entry per id, with source_url set to the https page you read the figures on.`;
 
+let quota = false; // once Google says the quota is used up, stop asking
 async function ask(prompt, props) {
   for (let n = 1; ; n++) {
     const res = await fetch(`${BASE}/v1beta/interactions`, {
@@ -40,8 +41,9 @@ async function ask(prompt, props) {
       const text = steps.filter(s => s.type === 'model_output').flatMap(s => s.content || []).map(c => c.text || '').join('');
       return JSON.parse(text).rates;
     }
-    const body = (await res.text()).slice(0, 300);
-    if (n < 3 && (res.status === 429 || res.status >= 500)) { await new Promise(r => setTimeout(r, n * 20000)); continue; }
+    const body = (await res.text()).slice(0, 1500);
+    if (res.status === 429 && /exceeded your current quota/i.test(body)) quota = true;
+    if (n < 3 && !quota && (res.status === 429 || res.status >= 500)) { await new Promise(r => setTimeout(r, n * 20000)); continue; }
     throw new Error(`Gemini returned ${res.status}: ${body}`);
   }
 }
@@ -65,6 +67,7 @@ const https = u => typeof u === 'string' && /^https:\/\//.test(u);
 
 let good = 0, bad = 0;
 async function job(prod, names, prompt, props, apply) {
+  if (quota) { bad++; return; }
   try {
     const rows = (await ask(`${prompt}\n\nLenders (id: name):\n${names.map(([id, n]) => `${id}: ${n}`).join('\n')}`, props))
       .filter(x => names.some(([id]) => id === x.id) && https(x.source_url) && Object.keys(props).some(k => typeof x[k] === 'number'));

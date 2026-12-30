@@ -10,6 +10,8 @@ Tracks bank deposit and loan rates in India. Every day, a GitHub job asks Gemini
 4. Open **Settings > Pages** and set the source to **GitHub Actions**.
 5. Open **Actions > Update rates > Run workflow** to do the first check now.
 
+The key's Google project needs billing turned on. Google Search is not available to the Gemini API on the free tier: https://aistudio.google.com/docs/pricing
+
 Never put the key in `index.html` or any other file. Anyone can read a public repository.
 
 ## How it decides

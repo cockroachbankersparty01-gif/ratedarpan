@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 22
       - name: Ask Gemini for current rates
+        id: gemini
+        continue-on-error: true # the site still goes out with the last good rates
         if: github.event_name != 'push'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -42,3 +44,8 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Report a failed rate check
+        if: steps.gemini.outcome == 'failure'
+        run: |
+          echo "The site is live, but Gemini could not check rates. Open the step 'Ask Gemini for current rates'."
+          exit 1
