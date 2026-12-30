@@ -1,0 +1,10 @@
+const get=async u=>{const r=await fetch(u,{headers:{'User-Agent':'ByajLabBot/1.0 (+https://github.com/cockroachbankersparty01-gif/ratedarpan)'}});await new Promise(r=>setTimeout(r,1200));return r.ok?(await r.text()):'STATUS '+r.status};
+const txt=h=>h.replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi,' ').replace(/<\/(td|th)>/gi,' | ').replace(/<\/(tr|p|li|h\d|div|section)>|<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(n)).replace(/[ \t\r]+/g,' ');
+const R='https://ratescan.in/bank/';
+for(const b of['kotak','bob','maha','jk','au','equitas','pnb','hdfc','sbi']){const h=await get(R+b+'/fixed-deposit-interest-rates/');
+ console.log('#### '+b,h.length);console.log((txt(h).match(/Repo [^\n]{0,60}/)||[])[0]);
+ const tr=[...h.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map(m=>txt(m[0]).replace(/\s+/g,' ')).filter(s=>/%/.test(s)&&/year|month|1095|1826|1825/i.test(s));
+ console.log(tr.length+' rows');tr.slice(0,28).forEach(s=>console.log('R '+s.slice(0,230)))}
+for(const b of['pnb','bob','axis','yes']){const h=await get(R+b+'/education-loan-interest-rates/');console.log('#### edu '+b,h.length);[...h.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map(m=>txt(m[0]).replace(/\s+/g,' ')).slice(0,30).forEach(s=>console.log('E '+s.slice(0,200)))}
+for(const u of['https://www.paisabazaar.com/fixed-deposit/','https://www.paisabazaar.com/fixed-deposit/senior-citizen-fixed-deposit/','https://www.paisabazaar.com/home-loan/interest-rates/','https://www.paisabazaar.com/personal-loan/interest-rates/']){const h=await get(u);console.log('#### '+u,h.length);[...h.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map(m=>txt(m[0]).replace(/\s+/g,' ')).filter(s=>/Kotak|Baroda|Head|Bank Name|Axis|slab/i.test(s)).slice(0,14).forEach(s=>console.log('P '+s.slice(0,200)))}
+const h=await get('https://ratescan.in/post-office-savings-schemes/');console.log('#### po');[...h.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map(m=>txt(m[0]).replace(/\s+/g,' ')).slice(0,25).forEach(s=>console.log('O '+s.slice(0,200)));
