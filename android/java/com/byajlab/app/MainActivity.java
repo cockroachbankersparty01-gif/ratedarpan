@@ -52,6 +52,9 @@ public class MainActivity extends Activity {
         }
         return true;
       }
+      @Override public void onPageFinished(WebView v, String url) {
+        if (fromCache && url.startsWith(HOME)) { fromCache = false; v.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT); }
+      }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (!r.isForMainFrame()) return;
         if (!fromCache) { // offline: open the copy kept on this phone
@@ -61,7 +64,7 @@ public class MainActivity extends Activity {
         } else {
           fromCache = false;
           v.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
-          v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width'><body style='background:#0f2744;color:#fff;font:18px sans-serif;display:grid;place-content:center;height:90vh;text-align:center;margin:24px'>"
+          v.loadDataWithBaseURL(null, "<meta http-equiv=refresh content='5;url=" + HOME + "'><meta name=viewport content='width=device-width'><body style='background:#0f2744;color:#fff;font:18px sans-serif;display:grid;place-content:center;height:90vh;text-align:center;margin:24px'>"
             + "<p>ByajLab needs the internet the first time it opens.</p><p><a style='color:#4fd6c7' href='" + HOME + "'>Try again</a></p>", "text/html", "utf-8", null);
         }
       }
