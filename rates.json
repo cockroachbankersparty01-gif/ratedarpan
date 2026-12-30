@@ -1,0 +1,1514 @@
+{
+ "by": null,
+ "updated": null,
+ "checked": {},
+ "sources": {},
+ "changes": [],
+ "held": {},
+ "fd": {
+  "bank-of-baroda": {
+   "n": "Bank of Baroda",
+   "g": [
+    6.95,
+    6.25,
+    6.25,
+    6.3
+   ],
+   "s": [
+    7.45,
+    6.75,
+    6.75,
+    6.9
+   ],
+   "at": 0
+  },
+  "bank-of-india": {
+   "n": "Bank of India",
+   "g": [
+    7,
+    6.6,
+    6.5,
+    6
+   ],
+   "s": [
+    7.5,
+    7.1,
+    7.25,
+    6.75
+   ],
+   "at": 0
+  },
+  "bank-of-maharashtra": {
+   "n": "Bank of Maharashtra",
+   "g": [
+    6.85,
+    6.4,
+    6.35,
+    6.25
+   ],
+   "s": [
+    7.35,
+    6.9,
+    6.85,
+    6.75
+   ],
+   "at": 0
+  },
+  "canara-bank": {
+   "n": "Canara Bank",
+   "g": [
+    6.95,
+    6.6,
+    6.25,
+    6.25
+   ],
+   "s": [
+    7.45,
+    7.1,
+    6.75,
+    6.75
+   ],
+   "at": 0
+  },
+  "central-bank-of-india": {
+   "n": "Central Bank of India",
+   "g": [
+    7.05,
+    6.3,
+    6.5,
+    6.5
+   ],
+   "s": [
+    7.55,
+    6.8,
+    7,
+    7
+   ],
+   "at": 0
+  },
+  "indian-bank": {
+   "n": "Indian Bank",
+   "g": [
+    7,
+    6.4,
+    6.05,
+    6
+   ],
+   "s": [
+    7.5,
+    6.9,
+    6.55,
+    6.5
+   ],
+   "at": 0
+  },
+  "indian-overseas-bank": {
+   "n": "Indian Overseas Bank",
+   "g": [
+    6.95,
+    6.7,
+    6.1,
+    6.1
+   ],
+   "s": [
+    7.45,
+    7.2,
+    6.6,
+    6.6
+   ],
+   "at": 0
+  },
+  "punjab-sind-bank": {
+   "n": "Punjab & Sind Bank",
+   "g": [
+    7.1,
+    5.85,
+    5.85,
+    5.95
+   ],
+   "s": [
+    7.4,
+    6.35,
+    6.35,
+    6.45
+   ],
+   "at": 0
+  },
+  "punjab-national-bank": {
+   "n": "Punjab National Bank",
+   "g": [
+    7,
+    6.5,
+    6.3,
+    6.35
+   ],
+   "s": [
+    7.3,
+    6.75,
+    6.8,
+    6.85
+   ],
+   "at": 0
+  },
+  "state-bank-of-india": {
+   "n": "State Bank of India",
+   "g": [
+    6.75,
+    6.5,
+    6.3,
+    6.05
+   ],
+   "s": [
+    7.25,
+    7,
+    6.8,
+    6.85
+   ],
+   "at": 0
+  },
+  "uco-bank": {
+   "n": "UCO Bank",
+   "g": [
+    6.85,
+    6.25,
+    6.25,
+    6
+   ],
+   "s": [
+    7.1,
+    6.35,
+    6.5,
+    6.5
+   ],
+   "at": 0
+  },
+  "union-bank-of-india": {
+   "n": "Union Bank of India",
+   "g": [
+    6.95,
+    6.5,
+    6.3,
+    6.3
+   ],
+   "s": [
+    7.45,
+    7,
+    6.8,
+    6.8
+   ],
+   "at": 0
+  },
+  "post-office": {
+   "n": "Post Office",
+   "g": [
+    7.5,
+    6.9,
+    7.1,
+    7.5
+   ],
+   "s": [
+    7.5,
+    6.9,
+    7.1,
+    7.5
+   ],
+   "at": 0
+  },
+  "axis-bank": {
+   "n": "Axis Bank",
+   "g": [
+    6.9,
+    6.65,
+    6.9,
+    6.9
+   ],
+   "s": [
+    7.65,
+    7.15,
+    7.65,
+    7.65
+   ],
+   "at": 0
+  },
+  "bandhan-bank": {
+   "n": "Bandhan Bank",
+   "g": [
+    7.45,
+    7,
+    7.25,
+    5.85
+   ],
+   "s": [
+    7.95,
+    7.5,
+    7.75,
+    6.6
+   ],
+   "at": 0
+  },
+  "city-union-bank": {
+   "n": "City Union Bank",
+   "g": [
+    7.35,
+    6.7,
+    6.6,
+    6.55
+   ],
+   "s": [
+    7.6,
+    6.95,
+    7,
+    6.75
+   ],
+   "at": 0
+  },
+  "csb-bank": {
+   "n": "CSB Bank",
+   "g": [
+    7.5,
+    5,
+    5.75,
+    5.75
+   ],
+   "s": [
+    7.75,
+    5.25,
+    6,
+    6
+   ],
+   "at": 0
+  },
+  "dbs-bank": {
+   "n": "DBS Bank",
+   "g": [
+    6.5,
+    6.25,
+    6.5,
+    6.25
+   ],
+   "s": [
+    7,
+    6.75,
+    7,
+    6.75
+   ],
+   "at": 0
+  },
+  "dcb-bank": {
+   "n": "DCB Bank",
+   "g": [
+    8,
+    6.9,
+    7,
+    7.5
+   ],
+   "s": [
+    8.3,
+    7.15,
+    7.25,
+    8
+   ],
+   "at": 0
+  },
+  "dhanlaxmi-bank": {
+   "n": "Dhanlaxmi Bank",
+   "g": [
+    7.25,
+    6.25,
+    6.5,
+    6.5
+   ],
+   "s": [
+    7.75,
+    6.75,
+    7,
+    7
+   ],
+   "at": 0
+  },
+  "federal-bank": {
+   "n": "Federal Bank",
+   "g": [
+    7.05,
+    6.5,
+    6.6,
+    6.6
+   ],
+   "s": [
+    7.65,
+    7.1,
+    7.2,
+    7.2
+   ],
+   "at": 0
+  },
+  "hdfc-bank": {
+   "n": "HDFC Bank",
+   "g": [
+    6.9,
+    6.6,
+    6.9,
+    6.75
+   ],
+   "s": [
+    7.5,
+    7.1,
+    7.5,
+    7.25
+   ],
+   "at": 0
+  },
+  "icici-bank": {
+   "n": "ICICI Bank",
+   "g": [
+    6.9,
+    6.6,
+    6.9,
+    6.75
+   ],
+   "s": [
+    7.5,
+    7.1,
+    7.5,
+    7.25
+   ],
+   "at": 0
+  },
+  "idbi-bank": {
+   "n": "IDBI Bank",
+   "g": [
+    7,
+    6.45,
+    6.5,
+    6.85
+   ],
+   "s": [
+    7.5,
+    6.9,
+    7,
+    7.35
+   ],
+   "at": 0
+  },
+  "idfc-first-bank": {
+   "n": "IDFC FIRST Bank",
+   "g": [
+    7.5,
+    6.5,
+    7.1,
+    6.75
+   ],
+   "s": [
+    7.75,
+    6.75,
+    7.35,
+    7
+   ],
+   "at": 0
+  },
+  "indusind-bank": {
+   "n": "IndusInd Bank",
+   "g": [
+    7.25,
+    6.75,
+    7.25,
+    6.65
+   ],
+   "s": [
+    7.85,
+    7.25,
+    7.85,
+    7.15
+   ],
+   "at": 0
+  },
+  "jammu-kashmir-bank": {
+   "n": "Jammu & Kashmir Bank",
+   "g": [
+    6.9,
+    6.7,
+    6.7,
+    6.75
+   ],
+   "s": [
+    7.25,
+    7.1,
+    7.2,
+    7.25
+   ],
+   "at": 0
+  },
+  "karnataka-bank": {
+   "n": "Karnataka Bank",
+   "g": [
+    7.25,
+    6.5,
+    6.15,
+    6.15
+   ],
+   "s": [
+    7.65,
+    6.9,
+    6.55,
+    6.55
+   ],
+   "at": 0
+  },
+  "karur-vysya-bank": {
+   "n": "Karur Vysya Bank",
+   "g": [
+    7.4,
+    7,
+    6.8,
+    6.8
+   ],
+   "s": [
+    7.9,
+    7.5,
+    7.3,
+    7.3
+   ],
+   "at": 0
+  },
+  "kotak-mahindra-bank": {
+   "n": "Kotak Mahindra Bank",
+   "g": [
+    7,
+    6.6,
+    6.75,
+    6.75
+   ],
+   "s": [
+    7.75,
+    7.35,
+    7.25,
+    7.25
+   ],
+   "at": 0
+  },
+  "nainital-bank": {
+   "n": "Nainital Bank",
+   "g": [
+    6.6,
+    6.3,
+    6.25,
+    5.75
+   ],
+   "s": [
+    7.1,
+    6.8,
+    6.75,
+    6.25
+   ],
+   "at": 0
+  },
+  "rbl-bank": {
+   "n": "RBL Bank",
+   "g": [
+    7.4,
+    7,
+    7.4,
+    6.7
+   ],
+   "s": [
+    7.9,
+    7.5,
+    7.9,
+    7.2
+   ],
+   "at": 0
+  },
+  "sbm-bank": {
+   "n": "SBM Bank",
+   "g": [
+    7.75,
+    7.1,
+    7.1,
+    7
+   ],
+   "s": [
+    8.25,
+    7.6,
+    7.6,
+    7.5
+   ],
+   "at": 0
+  },
+  "south-indian-bank": {
+   "n": "South Indian Bank",
+   "g": [
+    7.2,
+    6.45,
+    6.15,
+    6
+   ],
+   "s": [
+    7.7,
+    6.95,
+    6.65,
+    6.5
+   ],
+   "at": 0
+  },
+  "tamilnad-mercantile-bank": {
+   "n": "Tamilnad Mercantile Bank",
+   "g": [
+    7.5,
+    7.1,
+    7,
+    7
+   ],
+   "s": [
+    8,
+    7.6,
+    7.5,
+    7.5
+   ],
+   "at": 0
+  },
+  "yes-bank": {
+   "n": "YES Bank",
+   "g": [
+    7.5,
+    6.75,
+    7.25,
+    6.75
+   ],
+   "s": [
+    8,
+    7.25,
+    7.75,
+    7.5
+   ],
+   "at": 0
+  },
+  "au-small-finance-bank": {
+   "n": "AU Small Finance Bank",
+   "g": [
+    7.6,
+    6.35,
+    7.25,
+    6.75
+   ],
+   "s": [
+    8.1,
+    6.85,
+    7.75,
+    7.25
+   ],
+   "at": 0
+  },
+  "capital-small-finance-bank": {
+   "n": "Capital Small Finance Bank",
+   "g": [
+    7.4,
+    7,
+    7,
+    7
+   ],
+   "s": [
+    7.9,
+    7.5,
+    7.5,
+    7.5
+   ],
+   "at": 0
+  },
+  "equitas-small-finance-bank": {
+   "n": "Equitas Small Finance Bank",
+   "g": [
+    8.25,
+    7.25,
+    7.25,
+    7.15
+   ],
+   "s": [
+    8.75,
+    7.75,
+    7.75,
+    7.65
+   ],
+   "at": 0
+  },
+  "esaf-small-finance-bank": {
+   "n": "ESAF Small Finance Bank",
+   "g": [
+    8,
+    6,
+    6,
+    5.75
+   ],
+   "s": [
+    8.5,
+    6.5,
+    6.5,
+    6.25
+   ],
+   "at": 0
+  },
+  "jana-small-finance-bank": {
+   "n": "Jana Small Finance Bank",
+   "g": [
+    8.1,
+    7.3,
+    8.1,
+    7.77
+   ],
+   "s": [
+    8.75,
+    7.8,
+    8.75,
+    8
+   ],
+   "at": 0
+  },
+  "shivalik-small-finance-bank": {
+   "n": "Shivalik Small Finance Bank",
+   "g": [
+    8,
+    6,
+    7.5,
+    6.25
+   ],
+   "s": [
+    8.25,
+    6.25,
+    7.75,
+    6.5
+   ],
+   "at": 0
+  },
+  "suryoday-small-finance-bank": {
+   "n": "Suryoday Small Finance Bank",
+   "g": [
+    8.25,
+    7.25,
+    7.25,
+    8.25
+   ],
+   "s": [
+    8.5,
+    7.4,
+    7.4,
+    8.5
+   ],
+   "at": 0
+  },
+  "ujjivan-small-finance-bank": {
+   "n": "Ujjivan Small Finance Bank",
+   "g": [
+    8.2,
+    7.25,
+    7.25,
+    7.2
+   ],
+   "s": [
+    8.7,
+    7.75,
+    7.75,
+    7.7
+   ],
+   "at": 0
+  },
+  "unity-small-finance-bank": {
+   "n": "Unity Small Finance Bank",
+   "g": [
+    8,
+    7.5,
+    6.75,
+    6.75
+   ],
+   "s": [
+    8,
+    8,
+    7.25,
+    7.25
+   ],
+   "at": 0
+  },
+  "utkarsh-small-finance-bank": {
+   "n": "Utkarsh Small Finance Bank",
+   "g": [
+    8.1,
+    6,
+    7.25,
+    7
+   ],
+   "s": [
+    8.5,
+    6.4,
+    7.65,
+    7.4
+   ],
+   "at": 0
+  }
+ },
+ "loans": {
+  "home": {
+   "uco-bank": {
+    "n": "UCO Bank",
+    "r": 7.9,
+    "m": 0,
+    "at": 0
+   },
+   "indian-overseas-bank": {
+    "n": "Indian Overseas Bank",
+    "r": 7.95,
+    "m": 0,
+    "at": 0
+   },
+   "central-bank-of-india": {
+    "n": "Central Bank of India",
+    "r": 7.75,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-maharashtra": {
+    "n": "Bank of Maharashtra",
+    "r": 7.75,
+    "m": 0,
+    "at": 0
+   },
+   "idfc-first-bank": {
+    "n": "IDFC FIRST Bank",
+    "r": 7.75,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-india": {
+    "n": "Bank of India",
+    "r": 7.85,
+    "m": 0,
+    "at": 0
+   },
+   "indian-bank": {
+    "n": "Indian Bank",
+    "r": 7.85,
+    "m": 0,
+    "at": 0
+   },
+   "union-bank-of-india": {
+    "n": "Union Bank of India",
+    "r": 7.85,
+    "m": 0,
+    "at": 0
+   },
+   "aditya-birla-capital": {
+    "n": "Aditya Birla Capital",
+    "r": 7.87,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-baroda": {
+    "n": "Bank of Baroda",
+    "r": 7.9,
+    "m": 0,
+    "at": 0
+   },
+   "federal-bank": {
+    "n": "Federal Bank",
+    "r": 7.9,
+    "m": 0,
+    "at": 0
+   },
+   "karnataka-bank": {
+    "n": "Karnataka Bank",
+    "r": 7.9,
+    "m": 0,
+    "at": 0
+   },
+   "lic-housing-finance": {
+    "n": "LIC Housing Finance",
+    "r": 7.9,
+    "m": 0,
+    "at": 0
+   },
+   "canara-bank": {
+    "n": "Canara Bank",
+    "r": 7.95,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-national-bank": {
+    "n": "Punjab National Bank",
+    "r": 7.95,
+    "m": 0,
+    "at": 0
+   },
+   "axis-bank": {
+    "n": "Axis Bank",
+    "r": 8,
+    "m": 0,
+    "at": 0
+   },
+   "state-bank-of-india": {
+    "n": "State Bank of India",
+    "r": 8,
+    "m": 0,
+    "at": 0
+   },
+   "jammu-kashmir-bank": {
+    "n": "Jammu & Kashmir Bank",
+    "r": 8.1,
+    "m": 0,
+    "at": 0
+   },
+   "kotak-mahindra-bank": {
+    "n": "Kotak Mahindra Bank",
+    "r": 8.1,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-sind-bank": {
+    "n": "Punjab & Sind Bank",
+    "r": 8.1,
+    "m": 0,
+    "at": 0
+   },
+   "godrej-housing-finance": {
+    "n": "Godrej Housing Finance",
+    "r": 8.15,
+    "m": 0,
+    "at": 0
+   },
+   "hsbc-india": {
+    "n": "HSBC India",
+    "r": 8.15,
+    "m": 0,
+    "at": 0
+   },
+   "bajaj-housing-finance": {
+    "n": "Bajaj Housing Finance",
+    "r": 8.2,
+    "m": 0,
+    "at": 0
+   },
+   "gic-housing-finance": {
+    "n": "GIC Housing Finance",
+    "r": 8.2,
+    "m": 0,
+    "at": 0
+   },
+   "hdfc-bank": {
+    "n": "HDFC Bank",
+    "r": 8.2,
+    "m": 0,
+    "at": 0
+   },
+   "idbi-bank": {
+    "n": "IDBI Bank",
+    "r": 8.25,
+    "m": 0,
+    "at": 0
+   },
+   "l-t-finance": {
+    "n": "L&T Finance",
+    "r": 8.25,
+    "m": 0,
+    "at": 0
+   },
+   "tata-capital-housing-finance": {
+    "n": "Tata Capital Housing Finance",
+    "r": 8.35,
+    "m": 0,
+    "at": 0
+   },
+   "icici-bank": {
+    "n": "ICICI Bank",
+    "r": 8.45,
+    "m": 0,
+    "at": 0
+   },
+   "yes-bank": {
+    "n": "YES Bank",
+    "r": 8.65,
+    "m": 0,
+    "at": 0
+   },
+   "deutsche-bank-india": {
+    "n": "Deutsche Bank India",
+    "r": 8.75,
+    "m": 0,
+    "at": 0
+   },
+   "pnb-housing-finance": {
+    "n": "PNB Housing Finance",
+    "r": 8.75,
+    "m": 0,
+    "at": 0
+   },
+   "bandhan-bank": {
+    "n": "Bandhan Bank",
+    "r": 8.8,
+    "m": 0,
+    "at": 0
+   },
+   "rbl-bank": {
+    "n": "RBL Bank",
+    "r": 9,
+    "m": 0,
+    "at": 0
+   },
+   "standard-chartered-india": {
+    "n": "Standard Chartered India",
+    "r": 9.3,
+    "m": 0,
+    "at": 0
+   },
+   "city-union-bank": {
+    "n": "City Union Bank",
+    "r": 9.4,
+    "m": 0,
+    "at": 0
+   },
+   "south-indian-bank": {
+    "n": "South Indian Bank",
+    "r": 9.4,
+    "m": 0,
+    "at": 0
+   },
+   "dcb-bank": {
+    "n": "DCB Bank",
+    "r": 9.75,
+    "m": 0,
+    "at": 0
+   },
+   "aadhar-housing-finance": {
+    "n": "Aadhar Housing Finance",
+    "r": 9.99,
+    "m": 0,
+    "at": 0
+   },
+   "piramal-finance": {
+    "n": "Piramal Finance",
+    "r": 9.99,
+    "m": 0,
+    "at": 0
+   }
+  },
+  "car": {
+   "indian-overseas-bank": {
+    "n": "Indian Overseas Bank",
+    "r": 8.2,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-sind-bank": {
+    "n": "Punjab & Sind Bank",
+    "r": 8.3,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-national-bank": {
+    "n": "Punjab National Bank",
+    "r": 8.35,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-india": {
+    "n": "Bank of India",
+    "r": 8.35,
+    "m": 0,
+    "at": 0
+   },
+   "idbi-bank": {
+    "n": "IDBI Bank",
+    "r": 8,
+    "m": 9.15,
+    "at": 0
+   },
+   "bank-of-maharashtra": {
+    "n": "Bank of Maharashtra",
+    "r": 8.2,
+    "m": 12.5,
+    "at": 0
+   },
+   "uco-bank": {
+    "n": "UCO Bank",
+    "r": 8.2,
+    "m": 10.75,
+    "at": 0
+   },
+   "canara-bank": {
+    "n": "Canara Bank",
+    "r": 8.2,
+    "m": 11.45,
+    "at": 0
+   },
+   "central-bank-of-india": {
+    "n": "Central Bank of India",
+    "r": 8.25,
+    "m": 0,
+    "at": 0
+   },
+   "indian-bank": {
+    "n": "Indian Bank",
+    "r": 8.25,
+    "m": 9.65,
+    "at": 0
+   },
+   "union-bank-of-india": {
+    "n": "Union Bank of India",
+    "r": 8.25,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-baroda": {
+    "n": "Bank of Baroda",
+    "r": 8.35,
+    "m": 12.05,
+    "at": 0
+   },
+   "hdfc-bank": {
+    "n": "HDFC Bank",
+    "r": 8.4,
+    "m": 0,
+    "at": 0
+   },
+   "icici-bank": {
+    "n": "ICICI Bank",
+    "r": 8.4,
+    "m": 0,
+    "at": 0
+   },
+   "state-bank-of-india": {
+    "n": "State Bank of India",
+    "r": 8.45,
+    "m": 9.5,
+    "at": 0
+   },
+   "axis-bank": {
+    "n": "Axis Bank",
+    "r": 8.85,
+    "m": 11.7,
+    "at": 0
+   },
+   "idfc-first-bank": {
+    "n": "IDFC FIRST Bank",
+    "r": 8.99,
+    "m": 0,
+    "at": 0
+   }
+  },
+  "personal": {
+   "bank-of-maharashtra": {
+    "n": "Bank of Maharashtra",
+    "r": 10,
+    "m": 15.25,
+    "at": 0
+   },
+   "uco-bank": {
+    "n": "UCO Bank",
+    "r": 10.7,
+    "m": 0,
+    "at": 0
+   },
+   "indian-overseas-bank": {
+    "n": "Indian Overseas Bank",
+    "r": 11,
+    "m": 0,
+    "at": 0
+   },
+   "central-bank-of-india": {
+    "n": "Central Bank of India",
+    "r": 11.1,
+    "m": 12.5,
+    "at": 0
+   },
+   "bandhan-bank": {
+    "n": "Bandhan Bank",
+    "r": 8.86,
+    "m": 0,
+    "at": 0
+   },
+   "indian-bank": {
+    "n": "Indian Bank",
+    "r": 9,
+    "m": 0,
+    "at": 0
+   },
+   "union-bank-of-india": {
+    "n": "Union Bank of India",
+    "r": 9.15,
+    "m": 12.9,
+    "at": 0
+   },
+   "punjab-sind-bank": {
+    "n": "Punjab & Sind Bank",
+    "r": 9.9,
+    "m": 0,
+    "at": 0
+   },
+   "canara-bank": {
+    "n": "Canara Bank",
+    "r": 9.95,
+    "m": 16,
+    "at": 0
+   },
+   "idfc-first-bank": {
+    "n": "IDFC FIRST Bank",
+    "r": 9.99,
+    "m": 0,
+    "at": 0
+   },
+   "state-bank-of-india": {
+    "n": "State Bank of India",
+    "r": 10,
+    "m": 0,
+    "at": 0
+   },
+   "bajaj-finance": {
+    "n": "Bajaj Finance",
+    "r": 10,
+    "m": 30.5,
+    "at": 0
+   },
+   "kotak-mahindra-bank": {
+    "n": "Kotak Mahindra Bank",
+    "r": 10.1,
+    "m": 0,
+    "at": 0
+   },
+   "axis-bank": {
+    "n": "Axis Bank",
+    "r": 10.24,
+    "m": 0,
+    "at": 0
+   },
+   "hdfc-bank": {
+    "n": "HDFC Bank",
+    "r": 10.25,
+    "m": 0,
+    "at": 0
+   },
+   "icici-bank": {
+    "n": "ICICI Bank",
+    "r": 10.35,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-baroda": {
+    "n": "Bank of Baroda",
+    "r": 10.4,
+    "m": 0,
+    "at": 0
+   },
+   "federal-bank": {
+    "n": "Federal Bank",
+    "r": 10.49,
+    "m": 0,
+    "at": 0
+   },
+   "indusind-bank": {
+    "n": "IndusInd Bank",
+    "r": 10.5,
+    "m": 0,
+    "at": 0
+   },
+   "yes-bank": {
+    "n": "YES Bank",
+    "r": 10.5,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-national-bank": {
+    "n": "Punjab National Bank",
+    "r": 10.5,
+    "m": 17.05,
+    "at": 0
+   },
+   "tata-capital": {
+    "n": "Tata Capital",
+    "r": 10.99,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-india": {
+    "n": "Bank of India",
+    "r": 11.1,
+    "m": 16.15,
+    "at": 0
+   },
+   "jammu-kashmir-bank": {
+    "n": "Jammu & Kashmir Bank",
+    "r": 12,
+    "m": 0,
+    "at": 0
+   }
+  },
+  "edu": {
+   "central-bank-of-india": {
+    "n": "Central Bank of India",
+    "r": 7.45,
+    "m": 10.5,
+    "at": 0
+   },
+   "punjab-national-bank": {
+    "n": "Punjab National Bank",
+    "r": 7.6,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-maharashtra": {
+    "n": "Bank of Maharashtra",
+    "r": 7.6,
+    "m": 10.8,
+    "at": 0
+   },
+   "bank-of-india": {
+    "n": "Bank of India",
+    "r": 7.6,
+    "m": 12.35,
+    "at": 0
+   },
+   "state-bank-of-india": {
+    "n": "State Bank of India",
+    "r": 7.65,
+    "m": 10.65,
+    "at": 0
+   },
+   "uco-bank": {
+    "n": "UCO Bank",
+    "r": 7.65,
+    "m": 11.25,
+    "at": 0
+   },
+   "idbi-bank": {
+    "n": "IDBI Bank",
+    "r": 7.7,
+    "m": 11.5,
+    "at": 0
+   },
+   "indian-bank": {
+    "n": "Indian Bank",
+    "r": 7.8,
+    "m": 11.45,
+    "at": 0
+   },
+   "bank-of-baroda": {
+    "n": "Bank of Baroda",
+    "r": 7.85,
+    "m": 10.65,
+    "at": 0
+   },
+   "union-bank-of-india": {
+    "n": "Union Bank of India",
+    "r": 7.85,
+    "m": 10.75,
+    "at": 0
+   },
+   "canara-bank": {
+    "n": "Canara Bank",
+    "r": 8,
+    "m": 10.85,
+    "at": 0
+   },
+   "indian-overseas-bank": {
+    "n": "Indian Overseas Bank",
+    "r": 8.25,
+    "m": 13,
+    "at": 0
+   },
+   "dhanlaxmi-bank": {
+    "n": "Dhanlaxmi Bank",
+    "r": 8.25,
+    "m": 14.75,
+    "at": 0
+   },
+   "punjab-sind-bank": {
+    "n": "Punjab & Sind Bank",
+    "r": 8.4,
+    "m": 10.9,
+    "at": 0
+   },
+   "idfc-first-bank": {
+    "n": "IDFC FIRST Bank",
+    "r": 9.5,
+    "m": 0,
+    "at": 0
+   },
+   "credila": {
+    "n": "Credila",
+    "r": 9.7,
+    "m": 13,
+    "at": 0
+   },
+   "icici-bank": {
+    "n": "ICICI Bank",
+    "r": 9.85,
+    "m": 12.5,
+    "at": 0
+   },
+   "axis-bank": {
+    "n": "Axis Bank",
+    "r": 10.1,
+    "m": 12.75,
+    "at": 0
+   },
+   "yes-bank": {
+    "n": "YES Bank",
+    "r": 10.5,
+    "m": 12.75,
+    "at": 0
+   }
+  },
+  "lap": {
+   "bank-of-india": {
+    "n": "Bank of India",
+    "r": 9.6,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-national-bank": {
+    "n": "Punjab National Bank",
+    "r": 9.7,
+    "m": 0,
+    "at": 0
+   },
+   "union-bank-of-india": {
+    "n": "Union Bank of India",
+    "r": 9.7,
+    "m": 0,
+    "at": 0
+   },
+   "canara-bank": {
+    "n": "Canara Bank",
+    "r": 9.8,
+    "m": 0,
+    "at": 0
+   },
+   "punjab-sind-bank": {
+    "n": "Punjab & Sind Bank",
+    "r": 9.85,
+    "m": 0,
+    "at": 0
+   },
+   "bank-of-maharashtra": {
+    "n": "Bank of Maharashtra",
+    "r": 9.95,
+    "m": 10.95,
+    "at": 0
+   },
+   "uco-bank": {
+    "n": "UCO Bank",
+    "r": 10,
+    "m": 12,
+    "at": 0
+   },
+   "indian-overseas-bank": {
+    "n": "Indian Overseas Bank",
+    "r": 10.4,
+    "m": 0,
+    "at": 0
+   },
+   "bajaj-finance": {
+    "n": "Bajaj Finance",
+    "r": 7.5,
+    "m": 14.75,
+    "at": 0
+   },
+   "standard-chartered-india": {
+    "n": "Standard Chartered India",
+    "r": 8.25,
+    "m": 0,
+    "at": 0
+   },
+   "hsbc-india": {
+    "n": "HSBC India",
+    "r": 8.6,
+    "m": 0,
+    "at": 0
+   },
+   "idfc-first-bank": {
+    "n": "IDFC FIRST Bank",
+    "r": 8.75,
+    "m": 0,
+    "at": 0
+   },
+   "federal-bank": {
+    "n": "Federal Bank",
+    "r": 8.8,
+    "m": 11.25,
+    "at": 0
+   },
+   "tata-capital-housing-finance": {
+    "n": "Tata Capital Housing Finance",
+    "r": 9,
+    "m": 0,
+    "at": 0
+   },
+   "axis-bank": {
+    "n": "Axis Bank",
+    "r": 9.15,
+    "m": 10.65,
+    "at": 0
+   },
+   "hdfc-bank": {
+    "n": "HDFC Bank",
+    "r": 9.15,
+    "m": 18,
+    "at": 0
+   },
+   "lic-housing-finance": {
+    "n": "LIC Housing Finance",
+    "r": 9.25,
+    "m": 10.6,
+    "at": 0
+   },
+   "central-bank-of-india": {
+    "n": "Central Bank of India",
+    "r": 9.4,
+    "m": 13,
+    "at": 0
+   },
+   "bajaj-housing-finance": {
+    "n": "Bajaj Housing Finance",
+    "r": 9.45,
+    "m": 12.05,
+    "at": 0
+   },
+   "godrej-housing-finance": {
+    "n": "Godrej Housing Finance",
+    "r": 9.5,
+    "m": 0,
+    "at": 0
+   },
+   "gic-housing-finance": {
+    "n": "GIC Housing Finance",
+    "r": 9.5,
+    "m": 12.1,
+    "at": 0
+   },
+   "deutsche-bank-india": {
+    "n": "Deutsche Bank India",
+    "r": 9.5,
+    "m": 11.75,
+    "at": 0
+   },
+   "bank-of-baroda": {
+    "n": "Bank of Baroda",
+    "r": 9.65,
+    "m": 12.25,
+    "at": 0
+   },
+   "state-bank-of-india": {
+    "n": "State Bank of India",
+    "r": 9.7,
+    "m": 11.25,
+    "at": 0
+   },
+   "indian-bank": {
+    "n": "Indian Bank",
+    "r": 9.7,
+    "m": 11.6,
+    "at": 0
+   },
+   "icici-bank": {
+    "n": "ICICI Bank",
+    "r": 11.35,
+    "m": 13,
+    "at": 0
+   }
+  }
+ }
+}
