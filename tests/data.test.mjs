@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
 import { checkAll } from '../core.mjs';
 const d = JSON.parse(await readFile(new URL('../rates.json', import.meta.url)));
 
@@ -15,4 +16,9 @@ test('all 12 public sector banks are in every list', () => {
 });
 test('the app holds no hardcoded rates', async () => {
   const h = await readFile(new URL('../index.html', import.meta.url), 'utf8'); assert.equal(/\|Public\||\|Private\|/.test(h), false); assert.match(h, /rates\.json/);
+});
+test('every script in the page can be read by a browser', async () => {
+  const h = await readFile(new URL('../index.html', import.meta.url), 'utf8'), all = [...h.matchAll(/<script( type="module")?>([\s\S]*?)<\/script>/g)];
+  assert.ok(all.length >= 3);
+  for (const [, mod, code] of all) assert.doesNotThrow(() => new vm.Script(mod ? `async()=>{${code.replace(/^import .*$/gm, '')}\n}` : code));
 });
