@@ -1,34 +1,37 @@
 # ByajLab
 
-Mera Mool Dhan
+Mera Mool Dhan. Compares fixed deposit and loan rates at Indian banks.
 
-Tracks bank deposit and loan rates in India. Every day, a GitHub job reads each bank's published rates from public rate pages, uses Gemini where a table needs interpreting, saves them in `rates.json` and republishes the site.
+Live app: https://cockroachbankersparty01-gif.github.io/ratedarpan/
 
-## Set up
+## How rates stay correct
 
-1. Make this repository public: **Settings > General > Danger Zone > Change visibility**. Free GitHub accounts can only host a site from a public repository.
-2. Get a Gemini API key from Google AI Studio: https://aistudio.google.com/apikey
-3. In the repository, open **Settings > Secrets and variables > Actions**. Add a secret named `GEMINI_API_KEY` with your key as the value.
-4. Open **Settings > Pages** and set the source to **GitHub Actions**.
-5. Open **Actions > Update rates > Run workflow** to do the first check now.
+Every morning at about 6:07 India time, a GitHub Actions job runs the tests, reads each bank's rates and publishes the app.
 
-The free tier is enough, because the updater does not use Google Search.
+- **Source:** RateScan, which reads each bank's own rate page. Fixed deposits, home loans and personal loans are also compared with Paisabazaar.
+- **Fixed rules, no AI:** numbers are read from the printed tables. A tenure is only used if it covers exactly 1, 3 or 5 years, for ordinary deposits under 3 crore rupees.
+- **Checks:** a figure is refused if it is empty, negative or out of range (fixed deposits must be 2% to 12%), if a senior rate is below the general rate, or if a loan range is upside down.
+- **Spikes:** a jump of more than 2 points is held for review. It is used only if the second source shows the same figure, or it is still there on the next run.
+- **Failures:** if one lender cannot be read, its last good rates stay and the app marks them "Cached Snapshot". The last 30 runs, with every failure and flag, are kept under `runs` in `rates.json`.
 
-Never put the key in `index.html` or any other file. Anyone can read a public repository.
+## Run it
 
-## How it decides
+Needs Node 22. There is nothing to install and no key is needed.
 
-- A rate is only replaced if the new number is printed on one of the pages opened. Otherwise the old rate stays.
-- Pages that a site's robots.txt closes to bots are skipped. The page list is at the top of `update.mjs`.
-- A very large jump must show up on two runs in a row before it is accepted.
-- Lenders that could not be rechecked are marked "older rate" in the app.
-- Every change is listed in the app under "Recent changes".
+    node --test tests/*.test.mjs     # run the tests
+    node update.mjs                  # refresh rates.json
+    python3 -m http.server 8000      # open the app at http://localhost:8000
 
-Automatic readings can still be wrong. Check with the bank before you act on a rate.
+In production: **Actions > Update rates > Run workflow** starts a refresh at any time. Pushing to `main` runs the tests and publishes, without fetching rates. If a test fails, nothing is published.
 
-## Change things
+The **Refresh rates** button in the app loads the newest published rates. It cannot start a new check of the banks, because that would need a private key inside a public page.
 
-- Schedule: the `cron` line in `.github/workflows/update.yml` (UTC time).
-- Model: set `GEMINI_MODEL` for `update.mjs`. The default is `gemini-3.8-flash`, then `gemini-3.5-flash-lite` if that is refused.
+## Files
 
-Deposits and loans you add in the app are saved in your own browser only, not in the repository.
+- `index.html`: the app and the launch animation
+- `core.mjs`: parser, checks, sorting and calculators, shared by the app, updater and tests
+- `update.mjs`: the updater
+- `rates.json`: the only place rates are stored
+- `tests/`: automated tests
+
+Deposits and loans you add are saved in your own browser only.

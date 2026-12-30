@@ -2,7 +2,7 @@ name: Update rates
 on:
   schedule:
     - cron: '37 0 * * *' # every day at 6:07 am India time
-  workflow_dispatch:
+  workflow_dispatch: # the Run workflow button
   push:
     branches: [main]
 permissions:
@@ -22,22 +22,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Ask Gemini for current rates
-        id: gemini
+      - name: Test the parser, checks, fallback and sorting
+        run: node --test tests/*.test.mjs
+      - name: Fetch and check the latest rates
+        id: rates
         continue-on-error: true # the site still goes out with the last good rates
         if: github.event_name != 'push'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node update.mjs
       - name: Save the new rates
         if: github.event_name != 'push'
         run: |
           git config user.name rate-bot
           git config user.email rate-bot@users.noreply.github.com
+          node --test tests/data.test.mjs
           git add rates.json
           git diff --cached --quiet || (git commit -m "Update rates" && git push)
       - name: Collect the site files
-        run: mkdir site && cp index.html rates.json manifest.webmanifest *.png logo.svg site/
+        run: mkdir site && cp index.html core.mjs rates.json manifest.webmanifest *.png logo.svg site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,7 +46,7 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v4
       - name: Report a failed rate check
-        if: steps.gemini.outcome == 'failure'
+        if: steps.rates.outcome == 'failure'
         run: |
-          echo "The site is live, but Gemini could not check rates. Open the step 'Ask Gemini for current rates'."
+          echo "The site is live, but the rate check had a problem. Open the step 'Fetch and check the latest rates'."
           exit 1

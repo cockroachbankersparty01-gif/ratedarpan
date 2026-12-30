@@ -27,7 +27,50 @@ input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:1
 .seg button{flex:1;border-radius:12px;font-weight:600;font-size:14px;padding:0 8px}
 .seg [aria-pressed=true]{background:var(--btn);color:var(--btnink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script>try{if(sessionStorage.getItem('byaj-splash'))document.documentElement.className='seen';sessionStorage.setItem('byaj-splash','1')}catch(e){}</script></head><body>
+<style>
+#splash{position:fixed;inset:0;z-index:99;width:100%;padding:0;border-radius:0;background:#0f2744;color:#fff;display:grid;place-items:center;overflow:hidden;opacity:1;transition:opacity .3s;animation:gone 0s 5s forwards;-webkit-tap-highlight-color:transparent}
+#splash.out{opacity:0;pointer-events:none}.seen #splash{display:none}@keyframes gone{to{visibility:hidden}}
+#splash canvas{position:absolute;inset:0;width:100%;height:100%}
+#splash div{position:relative;display:grid;justify-items:center}#splash svg{width:132px;height:132px}
+#splash b{font-size:40px;line-height:1.1}#splash b span{font-weight:400;color:#2cc5b5}#splash em{font-style:normal;font-size:16px;color:#c3d0dd;margin-top:6px}#splash small{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));color:#c3d0dd;font-size:13px;background:#0f2744cc;padding:2px 12px;border-radius:12px}
+</style>
+<button id="splash" aria-label="ByajLab, Mera Mool Dhan. Tap to skip the intro"><canvas aria-hidden="true"></canvas><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="576 403 780 780" aria-hidden="true"><defs><clipPath id="c2"><path d="M1094 793L939 1060V1100H1300V793Z"/></clipPath></defs><g fill="none" stroke="#2cc5b5" stroke-width="36"><path d="M905.5 545V711L748.2 983.5A39 39 0 0 0 782 1042H893L1055.5 762L1026.5 711V545"/><circle cx="894" cy="848" r="42.3"/><g clip-path="url(#c2)"><path d="M1040 737L1182.8 983.5A39 39 0 0 1 1149 1042H860"/></g><circle cx="1048" cy="969" r="42.3"/></g><rect x="869" y="526" width="194" height="36" rx="10" fill="#2cc5b5"/></svg><b>Byaj<span>Lab</span></b><em>Mera Mool Dhan</em></div><small>Tap to skip</small></button>
+<script>
+// Launch screen: coins fall past the logo and settle at the lower edges. Once per session, about 2.2 seconds.
+(()=>{
+ const box=document.getElementById('splash');if(!box)return;if(document.documentElement.className==='seen'){box.remove();return}
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,END=still?700:1950;let raf=0,over=false;
+ const end=now=>{if(over)return;over=true;cancelAnimationFrame(raf);clearTimeout(timer);removeEventListener('keydown',end);box.removeEventListener('pointerdown',skip);box.onclick=null;const rm=()=>{box.remove()};if(still||now==='now')rm();else{box.classList.add('out');setTimeout(rm,320)}};
+ const skip=e=>{e.preventDefault();end('fade')};
+ const timer=setTimeout(end,END);addEventListener('keydown',end);box.onclick=()=>end('fade');
+ if(still)return;
+ try{
+  const cv=box.querySelector('canvas'),W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2),c=cv.getContext('2d');cv.width=W*q;cv.height=H*q;
+  const R=Math.max(15,Math.min(24,W/19));
+  // One coin is drawn once, then stamped, which keeps every frame cheap.
+  const face=(hi,mid,lo,mark)=>{const s=document.createElement('canvas'),d=R*2*q,x=s.getContext('2d');s.width=s.height=d;const g=x.createLinearGradient(0,0,d,d);g.addColorStop(0,hi);g.addColorStop(.45,mid);g.addColorStop(1,lo);
+   x.fillStyle=g;x.beginPath();x.arc(d/2,d/2,d/2-1,0,7);x.fill();x.strokeStyle=lo;x.lineWidth=d*.035;x.beginPath();x.arc(d/2,d/2,d*.38,0,7);x.stroke();x.strokeStyle=hi;x.lineWidth=d*.02;x.beginPath();x.arc(d/2,d/2,d*.355,3.4,5.6);x.stroke();
+   x.fillStyle=mark;x.font=`700 ${d*.46}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('\u20b9',d/2,d*.53);return s};
+  const gold=face('#fcd98a','#d97706','#8f4a04','#7a3f03'),teal=face('#fbd38a','#d97706','#0d9488','#0b6e66');
+  const coins=[],rnd=(a,b)=>a+Math.random()*(b-a);
+  const per=Math.min(5,Math.max(3,Math.floor(W*.36/(R*1.75))));
+  for(const side of[0,1])for(let i=0;i<per;i++)for(let k=0;k<per-i;k++){const x=R*.95+i*R*1.75+rnd(-2,2);coins.push({x:side?W-x:x,to:H-R*.5-k*R*.42,at:k*170+rnd(0,520),t:rnd(560,760),rest:1})}
+  for(let i=0;i<12;i++)const gap=Math.min(120,W/2-R*2.4);coins.push({x:i%2?rnd(R,W/2-gap):rnd(W/2+gap,W-R),to:H+R*3,at:rnd(0,1000),t:rnd(700,950),rest:0});
+  coins.sort((a,b)=>b.to-a.to).forEach((o,i)=>{o.s=i%4===1?teal:gold;o.spin=rnd(5,9)*(i%2?1:-1);o.a=rnd(0,6);o.tilt=rnd(-.4,.4);o.sway=rnd(-14,14)});
+  let t0=0;
+  const frame=t=>{if(over)return;t0||=t;const T=t-t0;c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,W,H);
+   for(const o of coins){const p=(T-o.at)/o.t;if(p<0)continue;let y,x=o.x,sy,rot;
+    if(p<1){y=-R*2+(o.to+R*2)*p*p;x+=o.sway*(1-p);sy=Math.cos(o.a+o.spin*p);const land=o.rest?Math.max(0,(p-.85)/.15):0;sy=sy*(1-land)+.36*land;rot=o.tilt*(1-land)}
+    else{if(!o.rest)continue;const b=Math.min(1,(p-1)*o.t/220);y=o.to-Math.sin(b*Math.PI)*R*.45*(1-b*.4);sy=.36;rot=0}
+    const a=Math.max(.08,Math.abs(sy));c.save();c.translate(x,y);c.rotate(rot);
+    c.fillStyle='#7a3f03';c.beginPath();c.ellipse(0,R*.2,R*.98,R*a*.98,0,0,7);c.fill();c.scale(1,a);c.drawImage(o.s,-R,-R,R*2,R*2);c.restore()}
+   raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame);
+ }catch(e){}
+})();
+</script>
+
 <style>
 header{color:#fff;background:radial-gradient(70% 70% at 4% 0,#0f948880,transparent),radial-gradient(60% 80% at 100% 50%,#1d4f8566,transparent),#0f2744;border-radius:0 0 32px 32px;padding-block:24px}
 header .s{color:#c3d0dd}
@@ -37,13 +80,13 @@ header .s{color:#c3d0dd}
 .hero{display:grid;gap:24px}.hero .big{margin:8px 0}
 #bars{display:flex;align-items:end;gap:2px;height:96px}#bars i{flex:1;background:#ffffff4d;border-radius:3px 3px 0 0}#bars i.b{background:#2cc5b5}
 @media(min-width:680px){.hero{grid-template-columns:2fr 3fr;align-items:end}#bars{height:136px;gap:4px}}
-.repo{margin-top:16px}.brand{display:flex;align-items:center;gap:8px}#title span{font-weight:400;color:#4fd6c7}#tag{font-size:13px;line-height:1.2;color:#c3d0dd}#logo svg{display:block;width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 1px #ffffff2e}
+.repo{margin-top:16px}.upd{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}#refresh{color:#4fd6c7;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}#refresh:disabled{opacity:.6}.brand{display:flex;align-items:center;gap:8px}#title span{font-weight:400;color:#4fd6c7}#tag{font-size:13px;line-height:1.2;color:#c3d0dd}#logo svg{display:block;width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 1px #ffffff2e}
 #prod{margin-bottom:16px}#prod button{color:#fff;border-color:#ffffff40}#prod [aria-pressed=true]{background:#fff;color:#0f2744}
 </style>
 <header><div class="w">
  <div class="top"><div class="brand"><span id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="576 403 780 780" aria-hidden="true"><defs><clipPath id="c"><path d="M1094 793L939 1060V1100H1300V793Z"/></clipPath></defs><rect x="0" y="0" width="1932" height="1932" fill="#0f2744"/><g fill="none" stroke="#2cc5b5" stroke-width="36"><path d="M905.5 545V711L748.2 983.5A39 39 0 0 0 782 1042H893L1055.5 762L1026.5 711V545"/><circle cx="894" cy="848" r="42.3"/><g clip-path="url(#c)"><path d="M1040 737L1182.8 983.5A39 39 0 0 1 1149 1042H860"/></g><circle cx="1048" cy="969" r="42.3"/></g><rect x="869" y="526" width="194" height="36" rx="10" fill="#2cc5b5"/></svg></span><div><h1 id="title">Byaj<span>Lab</span></h1><p id="tag">Mera Mool Dhan</p></div></div><div class="seg" id="mode" role="group" aria-label="Depositor type"><button data-v="g">General</button><button data-v="s">Senior</button></div></div>
  <div id="h-rates"><div class="chips" id="prod" role="group" aria-label="Product"><button data-v="fd">Fixed deposit</button><button data-v="home">Home loan</button><button data-v="car">Car</button><button data-v="personal">Personal</button><button data-v="edu">Education</button><button data-v="lap">Property</button></div><div class="glass hero"><div><p class="s" id="hlab"></p><p class="big" id="hnum"></p><p id="hbank"></p></div><div><div id="bars" role="img"></div><p class="s" id="barcap" style="margin-top:8px"></p></div></div>
- <p class="s repo">RBI repo rate: 6.00%, raised from 5.50% on 4 Dec 2026. Next decision: 5 Feb 2027.</p></div>
+ <p class="s repo" id="repo"></p><p class="s upd"><span id="auto"></span><button id="refresh">Refresh rates</button></p></div>
  <div id="h-calculator" hidden><div class="glass"><p class="s" id="clab">You get back</p><p class="big" id="cout" style="margin:8px 0"></p><p id="cint" class="s"></p></div></div>
  <div id="h-deposits" hidden><div class="glass"><p class="s" id="dlab"></p><p class="big" id="dout" style="margin:8px 0"></p><p id="dint" class="s"></p></div></div>
 </div></header>
@@ -57,7 +100,7 @@ main{padding-top:24px}
 .row{display:flex;align-items:center;background:var(--card);border-radius:16px;padding-right:4px}
 .row .o{flex:1;display:flex;align-items:center;gap:16px;text-align:start;padding:12px 0 12px 16px;min-height:64px}
 .row .o span:first-child{flex:1}.row b{display:block;font-weight:600;line-height:1.3}.row .r{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.row .top1{color:var(--hot)}
-.star{width:48px;display:grid;place-items:center}.star svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.star[aria-pressed=true] svg{fill:var(--hot);stroke:var(--hot)}
+.nodata .glass,.nodata .tools,.nodata .upd{display:none}.ver{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.5;color:var(--mute)}.ver i{flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--mute)}.ver i.on{background:#0d9488;border-color:#0d9488}.star{width:48px;display:grid;place-items:center}.star svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.star[aria-pressed=true] svg{fill:var(--hot);stroke:var(--hot)}
 .note{margin-top:24px;font-size:14px;color:var(--mute);max-width:70ch}.note a{color:inherit}
 .form{display:grid;gap:16px}@media(min-width:680px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
 .cmp{display:grid;gap:16px;margin-top:16px}.cmp p{display:flex;justify-content:space-between;gap:16px;margin-bottom:4px}.track{height:8px;border-radius:4px;background:var(--line)}.track i{display:block;height:100%;border-radius:4px;background:var(--mute)}.track .b{background:var(--hot)}
@@ -69,9 +112,9 @@ main{padding-top:24px}
  <div class="tools"><div class="seg" id="ten" role="group" aria-label="Tenure"><button data-v="1">1 year</button><button data-v="2">3 years</button><button data-v="3">5 years</button><button data-v="0">Best</button></div>
  <input id="q" type="search" placeholder="Search banks" aria-label="Search banks">
  <div class="chips" id="type" role="group" aria-label="Bank type"><button data-v="all">All</button><button data-v="star">Starred</button><button data-v="Public">Public</button><button data-v="Private">Private</button><button data-v="Small finance">Small finance</button><button data-v="NBFC">Finance company</button><button data-v="Foreign">Foreign</button></div></div>
- <div id="list"></div>
+ <div class="card" id="fail" hidden><h2>Rates did not load</h2><p style="margin:8px 0 16px">Check your connection, then try again.</p><button class="pri" id="retry">Try again</button></div><div id="list"></div>
  <div class="card" id="chg" style="margin-top:24px" hidden><h2>Recent changes</h2><div class="hist" id="chgl" style="margin-top:12px"></div></div>
- <p class="note" id="src"></p><p class="note" style="margin-top:8px"><span id="auto">Rates do not update by themselves in this copy.</span> Check with the lender before you decide. Tap a lender to log a new rate.</p>
+ <p class="note" id="src"></p><p class="note" style="margin-top:8px">Check with the lender before you decide. Tap a lender to log a new rate.</p>
 </section>
 <section id="v-calculator" hidden>
  <div class="seg" id="cm" role="group" aria-label="Calculator type" style="margin-bottom:16px"><button data-v="fd">Deposit</button><button data-v="loan">Loan EMI</button></div>
@@ -92,7 +135,7 @@ nav{position:fixed;z-index:5;left:50%;translate:-50%;bottom:max(16px,env(safe-ar
 nav button{flex:1;display:grid;justify-items:center;font-size:13px;font-weight:600;border-radius:20px;padding:4px;color:var(--mute)}nav [aria-current=page]{background:var(--btn);color:var(--btnink)}
 dialog{border:0;padding:24px;background:var(--card);color:var(--ink);width:min(520px,100%);max-width:100%;border-radius:32px 32px 0 0;margin:auto auto 0;max-height:88dvh;overflow:auto}@media(min-width:680px){dialog{margin:auto;border-radius:32px}}
 dialog::backdrop{background:#000a}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+dialog a{color:var(--hot)}.dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:12px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:start}th{font-size:14px;color:var(--mute);font-weight:400}
 dialog h3{font-size:16px;margin:24px 0 12px}.hist p{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 .err{color:var(--err);font-size:14px}
@@ -114,192 +157,13 @@ dialog h3{font-size:16px;margin:24px 0 12px}.hist p{display:flex;justify-content
  <form id="ff" class="form"><label>Type<select id="ftype"><option value="fd">Fixed deposit</option></select></label><label>Bank or lender<select id="fbank"></select></label><label>Amount (₹)<input id="famt" inputmode="numeric" placeholder="1,00,000"></label><label>Rate (% a year)<input id="frate" inputmode="decimal" placeholder="6.50"></label><label>Start date<input id="fdate" type="date"></label><label>Length (months)<input id="fmon" inputmode="numeric" placeholder="12"></label><p class="err full" id="ferr" role="alert"></p><button class="pri full">Save</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
-<script>
+<script type="module">
+import { grow, emi, sortRates, isLive, checkAll, checkDeposit, checkLoan } from './core.mjs';
 {
-// name | type | general best,1y,3y,5y | senior best,1y,3y,5y  (Paisabazaar, 23 Dec 2026)
-const RAW=`Bank of Baroda|Public|6.95,6.25,6.25,6.30|7.45,6.75,6.75,6.90
-Bank of India|Public|7.00,6.60,6.50,6.00|7.50,7.10,7.25,6.75
-Bank of Maharashtra|Public|6.85,6.40,6.35,6.25|7.35,6.90,6.85,6.75
-Canara Bank|Public|6.95,6.60,6.25,6.25|7.45,7.10,6.75,6.75
-Central Bank of India|Public|7.05,6.30,6.50,6.50|7.55,6.80,7.00,7.00
-Indian Bank|Public|7.00,6.40,6.05,6.00|7.50,6.90,6.55,6.50
-Indian Overseas Bank|Public|6.95,6.70,6.10,6.10|7.45,7.20,6.60,6.60
-Punjab & Sind Bank|Public|7.10,5.85,5.85,5.95|7.40,6.35,6.35,6.45
-Punjab National Bank|Public|7.00,6.50,6.30,6.35|7.30,6.75,6.80,6.85
-State Bank of India|Public|6.75,6.50,6.30,6.05|7.25,7.00,6.80,6.85
-UCO Bank|Public|6.85,6.25,6.25,6.00|7.10,6.35,6.50,6.50
-Union Bank of India|Public|6.95,6.50,6.30,6.30|7.45,7.00,6.80,6.80
-Post Office|Public|7.50,6.90,7.10,7.50|7.50,6.90,7.10,7.50
-Axis Bank|Private|6.90,6.65,6.90,6.90|7.65,7.15,7.65,7.65
-Bandhan Bank|Private|7.45,7.00,7.25,5.85|7.95,7.50,7.75,6.60
-City Union Bank|Private|7.35,6.70,6.60,6.55|7.60,6.95,7.00,6.75
-CSB Bank|Private|7.50,5.00,5.75,5.75|7.75,5.25,6.00,6.00
-DBS Bank|Private|6.50,6.25,6.50,6.25|7.00,6.75,7.00,6.75
-DCB Bank|Private|8.00,6.90,7.00,7.50|8.30,7.15,7.25,8.00
-Dhanlaxmi Bank|Private|7.25,6.25,6.50,6.50|7.75,6.75,7.00,7.00
-Federal Bank|Private|7.05,6.50,6.60,6.60|7.65,7.10,7.20,7.20
-HDFC Bank|Private|6.90,6.60,6.90,6.75|7.50,7.10,7.50,7.25
-ICICI Bank|Private|6.90,6.60,6.90,6.75|7.50,7.10,7.50,7.25
-IDBI Bank|Private|7.00,6.45,6.50,6.85|7.50,6.90,7.00,7.35
-IDFC FIRST Bank|Private|7.50,6.50,7.10,6.75|7.75,6.75,7.35,7.00
-IndusInd Bank|Private|7.25,6.75,7.25,6.65|7.85,7.25,7.85,7.15
-Jammu & Kashmir Bank|Private|6.90,6.70,6.70,6.75|7.25,7.10,7.20,7.25
-Karnataka Bank|Private|7.25,6.50,6.15,6.15|7.65,6.90,6.55,6.55
-Karur Vysya Bank|Private|7.40,7.00,6.80,6.80|7.90,7.50,7.30,7.30
-Kotak Mahindra Bank|Private|7.00,6.60,6.75,6.75|7.75,7.35,7.25,7.25
-Nainital Bank|Private|6.60,6.30,6.25,5.75|7.10,6.80,6.75,6.25
-RBL Bank|Private|7.40,7.00,7.40,6.70|7.90,7.50,7.90,7.20
-SBM Bank|Private|7.75,7.10,7.10,7.00|8.25,7.60,7.60,7.50
-South Indian Bank|Private|7.20,6.45,6.15,6.00|7.70,6.95,6.65,6.50
-Tamilnad Mercantile Bank|Private|7.50,7.10,7.00,7.00|8.00,7.60,7.50,7.50
-YES Bank|Private|7.50,6.75,7.25,6.75|8.00,7.25,7.75,7.50
-AU Small Finance Bank|Small finance|7.60,6.35,7.25,6.75|8.10,6.85,7.75,7.25
-Capital Small Finance Bank|Small finance|7.40,7.00,7.00,7.00|7.90,7.50,7.50,7.50
-Equitas Small Finance Bank|Small finance|8.25,7.25,7.25,7.15|8.75,7.75,7.75,7.65
-ESAF Small Finance Bank|Small finance|8.00,6.00,6.00,5.75|8.50,6.50,6.50,6.25
-Jana Small Finance Bank|Small finance|8.10,7.30,8.10,7.77|8.75,7.80,8.75,8.00
-Shivalik Small Finance Bank|Small finance|8.00,6.00,7.50,6.25|8.25,6.25,7.75,6.50
-Suryoday Small Finance Bank|Small finance|8.25,7.25,7.25,8.25|8.50,7.40,7.40,8.50
-Ujjivan Small Finance Bank|Small finance|8.20,7.25,7.25,7.20|8.70,7.75,7.75,7.70
-Unity Small Finance Bank|Small finance|8.00,7.50,6.75,6.75|8.00,8.00,7.25,7.25
-Utkarsh Small Finance Bank|Small finance|8.10,6.00,7.25,7.00|8.50,6.40,7.65,7.40`;
-const B=RAW.split('\n').map(l=>{const[n,t,g,s]=l.split('|');return{n,t,id:n.toLowerCase().replace(/[^a-z]+/g,'-'),g:g.split(',').map(Number),s:s.split(',').map(Number)}});
-// Loans: name | type | starting rate | top rate if the source gives one | checked date (if not the product's) | note
-const TY={NBFC:'Finance company'};
-const LR={home:`UCO Bank|Public|7.90||30 Dec 2026
-Indian Overseas Bank|Public|7.95||28 Dec 2026
-Central Bank of India|Public|7.75
-Bank of Maharashtra|Public|7.75
-IDFC FIRST Bank|Private|7.75
-Bank of India|Public|7.85
-Indian Bank|Public|7.85
-Union Bank of India|Public|7.85
-Aditya Birla Capital|NBFC|7.87
-Bank of Baroda|Public|7.90
-Federal Bank|Private|7.90
-Karnataka Bank|Private|7.90
-LIC Housing Finance|NBFC|7.90
-Canara Bank|Public|7.95
-Punjab National Bank|Public|7.95
-Axis Bank|Private|8.00
-State Bank of India|Public|8.00
-Jammu & Kashmir Bank|Private|8.10
-Kotak Mahindra Bank|Private|8.10
-Punjab & Sind Bank|Public|8.10
-Godrej Housing Finance|NBFC|8.15
-HSBC India|Foreign|8.15
-Bajaj Housing Finance|NBFC|8.20
-GIC Housing Finance|NBFC|8.20
-HDFC Bank|Private|8.20
-IDBI Bank|Private|8.25
-L&T Finance|NBFC|8.25
-Tata Capital Housing Finance|NBFC|8.35
-ICICI Bank|Private|8.45||||Another site listed 9.25% after the December repo rise, so confirm this one.
-YES Bank|Private|8.65
-Deutsche Bank India|Foreign|8.75
-PNB Housing Finance|NBFC|8.75
-Bandhan Bank|Private|8.80
-RBL Bank|Private|9.00
-Standard Chartered India|Foreign|9.30
-City Union Bank|Private|9.40
-South Indian Bank|Private|9.40
-DCB Bank|Private|9.75
-Aadhar Housing Finance|NBFC|9.99
-Piramal Finance|NBFC|9.99`,
-car:`Indian Overseas Bank|Public|8.20||28 Dec 2026
-Punjab & Sind Bank|Public|8.30||30 Dec 2026
-Punjab National Bank|Public|8.35||30 Dec 2026
-Bank of India|Public|8.35||28 Dec 2026
-IDBI Bank|Private|8.00|9.15
-Bank of Maharashtra|Public|8.20|12.50
-UCO Bank|Public|8.20|10.75
-Canara Bank|Public|8.20|11.45
-Central Bank of India|Public|8.25
-Indian Bank|Public|8.25|9.65
-Union Bank of India|Public|8.25
-Bank of Baroda|Public|8.35|12.05
-HDFC Bank|Private|8.40
-ICICI Bank|Private|8.40
-State Bank of India|Public|8.45|9.50
-Axis Bank|Private|8.85|11.70
-IDFC FIRST Bank|Private|8.99`,
-personal:`Bank of Maharashtra|Public|10.00|15.25|November 2026|This is from November, before the RBI rise on 4 December, so it may be higher now.
-UCO Bank|Public|10.70||30 Dec 2026
-Indian Overseas Bank|Public|11.00||28 Dec 2026
-Central Bank of India|Public|11.10|12.50|30 Dec 2026
-Bandhan Bank|Private|8.86
-Indian Bank|Public|9.00
-Union Bank of India|Public|9.15|12.90
-Punjab & Sind Bank|Public|9.90
-Canara Bank|Public|9.95|16.00
-IDFC FIRST Bank|Private|9.99
-State Bank of India|Public|10.00
-Bajaj Finance|NBFC|10.00|30.50
-Kotak Mahindra Bank|Private|10.10
-Axis Bank|Private|10.24
-HDFC Bank|Private|10.25
-ICICI Bank|Private|10.35
-Bank of Baroda|Public|10.40
-Federal Bank|Private|10.49
-IndusInd Bank|Private|10.50
-YES Bank|Private|10.50
-Punjab National Bank|Public|10.50|17.05
-Tata Capital|NBFC|10.99
-Bank of India|Public|11.10|16.15
-Jammu & Kashmir Bank|Private|12.00`,
-edu:`Central Bank of India|Public|7.45|10.50
-Punjab National Bank|Public|7.60||21 Dec 2026|A separate scheme for students with disabilities starts at 4.00%.
-Bank of Maharashtra|Public|7.60|10.80|23 Dec 2026
-Bank of India|Public|7.60|12.35
-State Bank of India|Public|7.65|10.65
-UCO Bank|Public|7.65|11.25
-IDBI Bank|Private|7.70|11.50
-Indian Bank|Public|7.80|11.45
-Bank of Baroda|Public|7.85|10.65|December 2026
-Union Bank of India|Public|7.85|10.75
-Canara Bank|Public|8.00|10.85|24 Dec 2026
-Indian Overseas Bank|Public|8.25|13.00|28 Dec 2026
-Dhanlaxmi Bank|Private|8.25|14.75
-Punjab & Sind Bank|Public|8.40|10.90
-IDFC FIRST Bank|Private|9.50||October 2026
-Credila|NBFC|9.70|13.00|October 2026
-ICICI Bank|Private|9.85|12.50|October 2026
-Axis Bank|Private|10.10|12.75|October 2026
-YES Bank|Private|10.50|12.75|October 2026`,
-lap:`Bank of India|Public|9.60||28 Dec 2026
-Punjab National Bank|Public|9.70||30 Dec 2026
-Union Bank of India|Public|9.70||28 Dec 2026
-Canara Bank|Public|9.80||30 Dec 2026
-Punjab & Sind Bank|Public|9.85||30 Dec 2026
-Bank of Maharashtra|Public|9.95|10.95|November 2026|This is from November, before the RBI rise on 4 December, so it may be higher now.
-UCO Bank|Public|10.00|12.00|30 Dec 2026
-Indian Overseas Bank|Public|10.40||28 Dec 2026
-Bajaj Finance|NBFC|7.50|14.75
-Standard Chartered India|Foreign|8.25
-HSBC India|Foreign|8.60
-IDFC FIRST Bank|Private|8.75
-Federal Bank|Private|8.80|11.25
-Tata Capital Housing Finance|NBFC|9.00
-Axis Bank|Private|9.15|10.65
-HDFC Bank|Private|9.15|18.00
-LIC Housing Finance|NBFC|9.25|10.60
-Central Bank of India|Public|9.40|13.00
-Bajaj Housing Finance|NBFC|9.45|12.05
-Godrej Housing Finance|NBFC|9.50
-GIC Housing Finance|NBFC|9.50|12.10
-Deutsche Bank India|Foreign|9.50|11.75
-Bank of Baroda|Public|9.65|12.25|11 Dec 2026
-State Bank of India|Public|9.70|11.25|21 Dec 2026
-Indian Bank|Public|9.70|11.60|14 Dec 2026
-ICICI Bank|Private|11.35|13.00|11 Dec 2026`};
-const L={
-home:{n:'Home loan',d:'December 2026',def:['50,00,000','20'],note:'Starting rates, % a year, as listed by <a href="https://www.paisabazaar.com/home-loan/interest-rates/">Paisabazaar</a> in December 2026. UCO Bank and Indian Overseas Bank are from <a href="https://ratescan.in/banks/public/">RateScan</a>. Your rate depends on your credit score, income and loan size.'},
-car:{n:'Car loan',d:'8 to 9 Dec 2026',def:['8,00,000','5'],note:'% a year in December 2026, from <a href="https://ratescan.in/banks/public/">RateScan</a>, <a href="https://www.goodreturns.in/personal-finance/car-loan-interest-rates-dec-2026-get-rs-5-lac-car-loan-at-8-interest-check-latest-emi-processi-1553917.html">Goodreturns</a> and <a href="https://flipit.money/calculators/car-loan-interest-rates">Flipit</a>. Some banks may have raised rates since the RBI rise on 4 December.'},
-personal:{n:'Personal loan',d:'December 2026',def:['5,00,000','3'],note:'Starting rates, % a year, as listed by <a href="https://www.paisabazaar.com/personal-loan/interest-rates/">Paisabazaar</a> in December 2026. UCO, Indian Overseas and Central Bank are from <a href="https://ratescan.in/banks/public/">RateScan</a>, and Bank of Maharashtra is from <a href="https://www.urbanmoney.com/banks-in-india/bank-of-maharashtra">Urban Money</a> in November. Other sites differ for some banks, and most borrowers pay more than the starting rate.'},
-edu:{n:'Education loan',d:'30 Dec 2026',def:['10,00,000','10'],note:'% a year, mostly checked by <a href="https://ratescan.in/loans/education-loan/">RateScan</a> on 21 to 30 December 2026. Bank of Baroda and most private lenders are from <a href="https://www.fundmycampus.com/education-loan-interest-rates">FundMyCampus</a>, and the private ones date from October. The lowest rates are often for top colleges only.'},
-lap:{n:'Loan against property',d:'30 Dec 2026',def:['30,00,000','15'],note:'A mortgage loan on property you own. % a year, mostly checked by <a href="https://ratescan.in/loans/loan-against-property/">RateScan</a> on 14 to 30 December 2026, with Bank of Maharashtra from November. Bank of Baroda and ICICI Bank are from <a href="https://univest.in/blogs/loan-against-property">Univest</a>, 11 December.'}};
-for(const k in L)L[k].rows=LR[k].split('\n').map(l=>{const[n,t,r,m,d,x]=l.replace('||||','|||').split('|');return{n,t,r:+r,m:+m||0,d:d||L[k].d,x:x||'',id:n.toLowerCase().replace(/[^a-z]+/g,'-')}});
-
+// All rates come from rates.json. Nothing is hardcoded here, so an old copy can never be shown as current.
+const TY={NBFC:'Finance company'},B=[];
+const L={home:{n:'Home loan',def:['50,00,000','20']},car:{n:'Car loan',def:['8,00,000','5']},personal:{n:'Personal loan',def:['5,00,000','3']},edu:{n:'Education loan',def:['10,00,000','10']},lap:{n:'Loan against property',def:['30,00,000','15']}};
+for(const k in L)L[k].rows=[];
 const $=i=>document.getElementById(i),TN=['any tenure','1 year','3 years','5 years'],MON=[0,12,36,60];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN'),pct=v=>Number(v).toFixed(2)+'%';
@@ -308,7 +172,6 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const day=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 const show=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const addM=(d,n)=>{const r=new Date(d.getFullYear(),d.getMonth()+n,1);r.setDate(Math.min(d.getDate(),new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r};
-const grow=(p,r,m)=>p*(1+r/400)**(m/3);
 let S={tab:'rates',mode:'g',ten:'1',type:'all',q:'',amt:'1,00,000',bank:'state-bank-of-india',cten:'1',prod:'fd',cm:'fd',lprod:'home',lbank:'state-bank-of-india',lamt:'50,00,000',lyrs:'20',lrate:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fd-prefs')||'{}'))}catch(e){}
 S.q='';if(!L[S.lprod])S.lprod='home';if(S.prod!=='fd'&&!L[S.prod])S.prod='fd';
@@ -318,29 +181,44 @@ const all=k=>[...docs.values()].filter(d=>d.kind===k);
 const logs=(id,m,t)=>all('rate').filter(d=>!d.prod&&d.bank===id&&(m===undefined||(d.mode===m&&d.ten===t))).sort((a,b)=>b.at-a.at);
 const rate=(b,m,t)=>{const l=logs(b.id,m,t)[0];return l&&l.at>(b.at||0)?Number(l.rate):b[m][t]};
 const starred=id=>docs.has('star-'+id);
-// rates.json is refreshed by update.mjs, which asks Gemini. Without it the rates above are used.
-let auto=null;
-const ok=v=>typeof v==='number'&&v>0&&v<=40;
-async function fresh(){
- try{const q=await fetch('./rates.json',{cache:'no-cache'});if(!q.ok)return;const j=await q.json();if(!j.by)return;
-  for(const b of B){const e=j.fd?.[b.id];if(!e)continue;for(const m of['g','s'])if(Array.isArray(e[m]))e[m].forEach((v,i)=>{if(i<4&&ok(v))b[m][i]=v});b.at=+e.at||0;b.src=e.src;b.seen=+e.seen||0}
-  for(const k in L)for(const x of L[k].rows){const e=j.loans?.[k]?.[x.id];if(!e)continue;if(ok(e.r))x.r=e.r;x.m=ok(e.m)?e.m:0;x.at=+e.at||0;x.src=e.src;x.seen=+e.seen||0;if(x.seen){x.d=show(new Date(x.seen));x.x=''}}
-  auto=j;draw()}catch(e){}
+let auto=null,offline=false,opts='';
+// Fills the lists from rates.json. An entry that fails the checks is left out rather than shown wrong.
+function build(j){
+ B.splice(0,B.length,...Object.entries(j.fd).filter(([,e])=>!checkDeposit(e).length).map(([id,e])=>({...e,id})));
+ for(const k in L)L[k].rows=Object.entries(j.loans[k]).filter(([,e])=>!checkLoan(k,e).length).map(([id,e])=>({...e,id}));
+ auto=j;opts=B.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${esc(b.id)}">${esc(b.n)}</option>`).join('');
+ $('cbank').innerHTML=opts;if(!byId(S.bank))S.bank='state-bank-of-india';$('cbank').value=S.bank;
 }
-const old=b=>auto&&b.id!=='post-office'&&!(b.seen>auto.updated-3*864e5)?', older rate':'';
-const from=b=>{if(!b.src||!/^https:\/\//.test(b.src))return auto?' <b>Not rechecked automatically.</b> Confirm this one with the lender.':'';return` Read on ${show(new Date(b.seen))} from <a href="${esc(b.src)}">${/ratescan/.test(b.src)?'RateScan, which links to the bank\u2019s own rate page':'Paisabazaar'}</a>.`};
+// Newest rates from the site; if that fails, the last good copy kept in this browser.
+async function load(){
+ try{const q=await fetch('./rates.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!q.ok)throw 0;const j=await q.json();if(checkAll(j).length)throw 0;
+  offline=false;try{localStorage.setItem('byaj-rates',JSON.stringify(j))}catch(e){}return j}
+ catch(e){offline=true;try{const j=JSON.parse(localStorage.getItem('byaj-rates'));if(j&&!checkAll(j).length)return j}catch(e){}return null}
+}
+const live=b=>!offline&&isLive(b,auto.updated);
+const when=b=>b.ver?show(new Date(b.ver)):'not known';
+const badge=b=>`<small class="ver"><i class="${live(b)?'on':''}"></i>Last verified: ${when(b)} · ${live(b)?'Live':'Cached Snapshot'}</small>`;
+const recent=b=>b.ver>Date.now()-14*864e5; // older figures are listed but never headline as best or lowest
+const lead=so=>{const c=so.filter(x=>recent(x.b)),m=(c[0]||so[0]).r;return{m,ties:(c.length?c:so).filter(x=>x.r===m)}};
+const from=b=>{const site=/ratescan/.test(b.src)?'RateScan, which links to the bank\u2019s own rate page':/paisabazaar/.test(b.src)?'Paisabazaar':'FundMyCampus';return`${badge(b)}${/^https:\/\//.test(b.src||'')?`Source: <a href="${esc(b.src)}">${site}</a>.`:''}${live(b)?'':' This rate could not be rechecked, so confirm it with the lender.'}`};
 function autoNote(){
- if(!auto)return;const c=auto.checked?.[S.prod];
- $('auto').textContent=c?`Last checked automatically on ${show(new Date(c))}. Tap a bank to see where its rate came from.`:'Automatic checks are on, but this list has not been checked yet.';
- if(c){const u=(auto.sources?.[S.prod]||[]).filter(s=>/^https:\/\//.test(s)).slice(0,6);if(u.length)$('src').innerHTML='Sources: '+u.map(s=>{let t='link';try{t=new URL(s).hostname.replace(/^www\./,'')}catch(e){}return`<a href="${esc(s)}">${esc(t)}</a>`}).join(', ')+'.'}
+ const c=auto.updated,d=new Date(c);
+ $('auto').textContent=`Last automatic check: ${show(d)}, ${d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}${offline?'. You are seeing a saved copy':''}`;
+ $('repo').textContent=auto.repo?`RBI repo rate: ${pct(auto.repo.r)} (${auto.repo.t}).${Date.now()<Date.UTC(2027,1,5)?' Next decision: 5 Feb 2027.':''}`:'';
+ const u=(auto.sources?.[S.prod]||[]).filter(s=>/^https:\/\//.test(s)).slice(0,6);
+ $('src').innerHTML=(S.prod==='fd'?'Rates are % a year for deposits under ₹3 crore. ':'Lowest published rates, % a year. Your rate depends on your credit score, income and loan size. ')+'Sources: '+u.map(s=>{let t='link';try{t=new URL(s).hostname.replace(/^www\./,'')}catch(e){}return`<a href="${esc(s)}">${esc(t)}</a>`}).join(', ')+'.';
  const h=(auto.changes||[]).filter(x=>x.prod===S.prod).slice(0,8);$('chg').hidden=!h.length;
  $('chgl').innerHTML=h.map(x=>`<p><span>${esc(nameOf(x.bank))}${x.what?', '+esc(x.what):''}<br><small>${show(new Date(+x.at||0))}</small></span><b>${esc(pct(x.old))} to ${esc(pct(x.now))}</b></p>`).join('');
+}
+async function refreshRates(){
+ const b=$('refresh'),was=auto?.updated;b.disabled=true;b.textContent='Refreshing…';const j=await load();b.disabled=false;b.textContent='Refresh rates';
+ if(!j){toast('Could not load rates. Check your connection and try again.');return false}
+ const first=!auto;build(j);if(!S.lown)lset();draw();if(!first)toast(offline?'No connection. Showing the last saved rates.':j.updated!==was?'New rates loaded.':'You already have the latest rates.');return true;
 }
 const byId=id=>B.find(b=>b.id===id);
 const llogs=(p,id)=>[...docs].filter(([,d])=>d.kind==='rate'&&d.prod===p&&d.bank===id).sort((a,b)=>b[1].at-a[1].at);
 const lr=(p,x)=>{const l=llogs(p,x.id)[0];return l&&l[1].at>(x.at||0)?Number(l[1].rate):x.r};
 const lender=(p,id)=>L[p].rows.find(x=>x.id===id),nameOf=id=>byId(id)?.n||Object.values(L).flatMap(p=>p.rows).find(x=>x.id===id)?.n||id;
-const emi=(p,r,m)=>{const i=r/1200;return i?p*i*(1+i)**m/((1+i)**m-1):p/m};
 
 function toast(msg,undo){clearTimeout(tt);const t=$('toast');t.replaceChildren(document.createTextNode(msg));if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,6000)}
 const keep=()=>{try{localStorage.setItem('fd-docs',JSON.stringify([...docs]))}catch(e){toast('This browser would not save that.')}};
@@ -348,6 +226,7 @@ async function put(id,d){const old=docs.get(id);docs.set(id,d);draw();if(local)k
 async function del(id){const old=docs.get(id);docs.delete(id);draw();if(local)keep();else if(store)try{await store.db.doc(store.path+'/'+id).delete()}catch(e){docs.set(id,old);draw();toast('That did not delete. Please try again.')}}
 
 function draw(){
+ if(!auto)return;
  try{localStorage.setItem('fd-prefs',JSON.stringify(S))}catch(e){}
  for(const t of['rates','calculator','deposits']){$('v-'+t).hidden=$('h-'+t).hidden=t!==S.tab}
  $('title').innerHTML={rates:'Byaj<span>Lab</span>',calculator:'Calculator',deposits:'My accounts'}[S.tab];$('tag').hidden=S.tab!=='rates';
@@ -362,21 +241,19 @@ const ab=b=>AB[b.id]?esc(AB[b.id])+', ':'';
 const pass=b=>(S.type==='all'||(S.type==='star'?starred(b.id):b.t===S.type))&&(b.n+' '+(AB[b.id]||'')).toLowerCase().includes(S.q.trim().toLowerCase());
 const none=()=>`<p class="s">${S.type==='star'&&!S.q?'No starred banks here yet. Tap a star to follow a bank.':'No banks match. Try another name or filter.'}</p>`;
 function loans(){
- const p=L[S.prod],so=p.rows.map(b=>({b,r:lr(S.prod,b)})).sort((x,y)=>x.r-y.r||x.b.n.localeCompare(y.b.n)),lo=so[0].r,hi=so.at(-1).r,ties=so.filter(x=>x.r===lo);
+ const p=L[S.prod],so=sortRates(p.rows.map(b=>({b,r:lr(S.prod,b)})),'low'),{m:lo,ties}=lead(so),hi=so.at(-1).r;
  $('hlab').textContent='Lowest starting rate, '+p.n.toLowerCase();$('hnum').textContent=pct(lo);$('hbank').textContent=ties[0].b.n+(ties.length>1?` and ${ties.length-1} more`:'');
  $('bars').innerHTML=so.map(x=>`<i class="${x.r===lo?'b':''}" style="height:${x.r/hi*100}%"></i>`).join('');$('barcap').textContent=`${so.length} lenders, starting from ${pct(lo)} to ${pct(hi)}`;$('bars').setAttribute('aria-label',$('barcap').textContent);
- $('list').innerHTML=so.filter(x=>pass(x.b)).map(({b,r})=>{const l=llogs(S.prod,b.id)[0];return`<div class="row"><button class="o" data-l="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${TY[b.t]||b.t}${b.m?', up to '+pct(b.m):''}${old(b)}${l?', was '+pct(l[1].old):''}</small></span><span class="r ${r===lo?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
- $('src').innerHTML=p.note;
+ $('list').innerHTML=so.filter(x=>pass(x.b)).map(({b,r})=>{const l=llogs(S.prod,b.id)[0];return`<div class="row"><button class="o" data-l="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${TY[b.t]||b.t}${b.m>r?', up to '+pct(b.m):''}${l?', was '+pct(l[1].old):''}</small>${badge(b)}</span><span class="r ${r===lo?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
 }
 function fds(){
- const t=+S.ten,sorted=B.map(b=>({b,r:rate(b,S.mode,t)})).sort((x,y)=>y.r-x.r||x.b.n.localeCompare(y.b.n)),max=sorted[0].r,ties=sorted.filter(x=>x.r===max);
+ const t=+S.ten,sorted=sortRates(B.map(b=>({b,r:rate(b,S.mode,t)})),'high'),{m:max,ties}=lead(sorted);
  $('hlab').textContent=`Highest ${S.mode==='s'?'senior ':''}rate, ${TN[t]}`;$('hnum').textContent=pct(max);
  $('hbank').textContent=ties[0].b.n+(ties.length>1?` and ${ties.length-1} more`:'');
- $('bars').innerHTML=sorted.map(x=>`<i class="${x.r===max?'b':''}" style="height:${x.r/max*100}%"></i>`).join('');
+ $('bars').innerHTML=sorted.map(x=>`<i class="${x.r===max?'b':''}" style="height:${x.r/sorted[0].r*100}%"></i>`).join('');
  const low=sorted.at(-1);$('barcap').textContent=`${B.length-1} banks and the post office, from ${pct(max)} down to ${pct(low.r)}`;$('bars').setAttribute('aria-label',$('barcap').textContent);
  const f=sorted.filter(x=>pass(x.b));
- $('list').innerHTML=f.map(({b,r})=>{const l=logs(b.id,S.mode,t)[0];return`<div class="row"><button class="o" data-b="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${b.t}${old(b)}${l?' · was '+pct(l.old):''}</small></span><span class="r ${r===max?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
- $('src').innerHTML='Rates are % a year for deposits under ₹3 crore, as listed by <a href="https://www.paisabazaar.com/fixed-deposit/">Paisabazaar</a> on 23 December 2026.';
+ $('list').innerHTML=f.map(({b,r})=>{const l=logs(b.id,S.mode,t)[0];return`<div class="row"><button class="o" data-b="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${b.t}${l?', was '+pct(l.old):''}</small>${badge(b)}</span><span class="r ${r===max?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
 }
 function calc(){
  const ln=S.cm==='loan';$('cl').hidden=!ln;$('cf').hidden=ln;
@@ -385,22 +262,22 @@ function calc(){
  if(ln)return lcalc();
  const p=num(S.amt),t=+S.cten,b=byId(S.bank)||B[0],r=rate(b,S.mode,t),v=grow(p,r,MON[t]);
  $('cout').textContent=inr(v);$('cint').textContent=`${inr(v-p)} interest at ${pct(r)} for ${TN[t]}`;
- const top=B.map(b=>({b,r:rate(b,S.mode,t)})).sort((x,y)=>y.r-x.r),pick=[...new Set([...top.slice(0,3).map(x=>x.b),b,...B.filter(x=>starred(x.id)),byId('hdfc-bank'),byId('state-bank-of-india')])].map(b=>({b,i:grow(p,rate(b,S.mode,t),MON[t])-p})).sort((x,y)=>y.i-x.i),m=pick[0].i||1;
+ const top=sortRates(B.map(b=>({b,r:rate(b,S.mode,t)})),'high'),pick=[...new Set([...top.slice(0,3).map(x=>x.b),b,...B.filter(x=>starred(x.id)),byId('hdfc-bank'),byId('state-bank-of-india')])].map(b=>({b,i:grow(p,rate(b,S.mode,t),MON[t])-p})).sort((x,y)=>y.i-x.i),m=pick[0].i||1;
  $('cmp').innerHTML=pick.map(x=>`<div><p><span>${esc(x.b.n)}</span><b>${inr(x.i)}</b></p><div class="track"><i class="${x.b===b?'b':''}" style="width:${x.i/m*100}%"></i></div></div>`).join('');
 }
 function lcalc(){
  const p=num(S.lamt),m=Math.round(num(S.lyrs)*12),b=lender(S.lprod,S.lbank)||L[S.lprod].rows[0],r=num(S.lrate);
  if(!(p>0&&m>0&&m<=480&&r>0&&r<=40)){$('cout').textContent='₹0';$('cint').textContent='Enter an amount, up to 40 years and a rate up to 40%.';$('cmp').innerHTML='';return}
  const e=emi(p,r,m),int=(q)=>emi(p,q,m)*m-p;$('cout').textContent=inr(e);$('cint').textContent=`${inr(int(r))} total interest at ${pct(r)}. You repay ${inr(e*m)}`;
- const so=L[S.lprod].rows.map(b=>({b,r:lr(S.lprod,b)})).sort((x,y)=>x.r-y.r),keep=new Set(['state-bank-of-india','hdfc-bank','icici-bank']);
+ const so=sortRates(L[S.lprod].rows.map(b=>({b,r:lr(S.lprod,b)})),'low'),keep=new Set(['state-bank-of-india','hdfc-bank','icici-bank']);
  const pick=so.filter((x,i)=>x.b!==b&&(i<3||starred(x.b.id)||keep.has(x.b.id))).concat({b,r}).map(x=>({...x,i:int(x.r)})).sort((x,y)=>x.i-y.i),mx=pick.at(-1).i;
  $('cmp').innerHTML=pick.map(x=>`<div><p><span>${esc(x.b.n)}, ${pct(x.r)}</span><b>${inr(x.i)}</b></p><div class="track"><i class="${x.b===b?'b':''}" style="width:${x.i/mx*100}%"></i></div></div>`).join('');
 }
 function lopts(){const o=L[S.lprod].rows.slice().sort((a,b)=>a.n.localeCompare(b.n));if(!lender(S.lprod,S.lbank))S.lbank=lender(S.lprod,'state-bank-of-india')?'state-bank-of-india':o[0].id;$('lbank').innerHTML=o.map(b=>`<option value="${b.id}">${esc(b.n)}</option>`).join('');$('lbank').value=S.lbank}
-function lset(){lopts();S.lrate=lr(S.lprod,lender(S.lprod,S.lbank)).toFixed(2);$('lprod').value=S.lprod;$('lrate').value=S.lrate;$('lamt').value=S.lamt;$('lyrs').value=S.lyrs}
+function lset(){S.lown=false;lopts();S.lrate=lr(S.lprod,lender(S.lprod,S.lbank)).toFixed(2);$('lprod').value=S.lprod;$('lrate').value=S.lrate;$('lamt').value=S.lamt;$('lyrs').value=S.lyrs}
 function lsheet(){
  const p=L[S.prod],b=lender(S.prod,loanId);if(!b)return;$('ln').textContent=b.n;$('llab').textContent=p.n+', starting rate';$('lnum').textContent=pct(lr(S.prod,b));
- $('linfo').innerHTML=(b.m?`Goes up to ${pct(b.m)}, depending on your profile. `:'This is the lowest published rate. Your offer can be higher. ')+(b.src?'':'Listed rate: '+esc(b.d)+'.'+(b.x?' '+esc(b.x):''))+from(b);
+ $('linfo').innerHTML=(b.m>b.r?`Published range: ${pct(b.r)} to ${pct(b.m)}. Your rate depends on your profile.`:'This is the lowest published rate. Your offer can be higher.')+(b.c===2?' Paisabazaar shows the same lowest rate.':b.a?` Paisabazaar shows ${pct(b.a)}.`:'')+from(b);
  const h=llogs(S.prod,loanId);$('lhist').innerHTML=h.length?'<h3>Your logged changes</h3>'+h.map(([id,d])=>`<p><span>${show(new Date(d.at))}: ${esc(pct(d.old))} to <b>${esc(pct(d.rate))}</b></span><button class="sec" data-r="${esc(id)}">Remove</button></p>`).join(''):'';
 }
 function deps(){
@@ -415,16 +292,16 @@ function deps(){
 function sheet(){
  const b=byId(openId);$('bn').textContent=b.n;
  $('bt').innerHTML=[1,2,3,0].map(t=>`<tr><td>${t?TN[t]:'Best tenure'}</td><td>${pct(rate(b,'g',t))}</td><td>${pct(rate(b,'s',t))}</td></tr>`).join('');
- $('bx').innerHTML=(b.id==='post-office'?'These rates run to 31 December 2026. The government sets them each quarter, so check for new January rates. Seniors get the same rate here.':'The best rate is often on a special tenure, such as 444 days.')+(b.id==='post-office'?'':from(b));
+ const n2=[...b.c?.g||[],...b.c?.s||[]].filter(x=>x===2).length,df=['g','s'].flatMap(m=>(b.a?.[m]||[]).map((v,k)=>v?`${k?TN[k]:'best tenure'}${m==='s'?' senior':''} ${pct(v)}`:'').filter(Boolean));
+ $('bx').innerHTML=(b.id==='post-office'?'The government sets these rates each quarter. Seniors get the same rate here.':`The best rate is often on a special tenure, such as 444 days.${n2?` ${n2} of these 8 rates also match Paisabazaar.`:''}${df.length?` Paisabazaar shows a different figure for: ${df.join(', ')}.`:''}`)+from(b);
  const h=[...docs].filter(([,d])=>d.kind==='rate'&&!d.prod&&d.bank===openId).sort((a,b)=>b[1].at-a[1].at);
  $('hist').innerHTML=h.length?'<h3>Your logged changes</h3>'+h.map(([id,d])=>`<p><span>${show(new Date(d.at))}, ${d.mode==='s'?'senior':'general'}, ${esc(TN[d.ten])}: ${esc(pct(d.old))} to <b>${esc(pct(d.rate))}</b></span><button class="sec" data-r="${esc(id)}">Remove</button></p>`).join(''):'';
 }
 function go(t){S.tab=t;history.replaceState(null,'','#'+t);draw();scrollTo(0,0)}
-const opts=B.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${b.id}">${esc(b.n)}</option>`).join('');$('cbank').innerHTML=opts;
 const lo=Object.entries(L).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('');$('lprod').innerHTML=lo;$('ftype').insertAdjacentHTML('beforeend',lo);
 const fopts=()=>{const t=$('ftype').value,v=$('fbank').value;$('fbank').innerHTML=t==='fd'?opts:L[t].rows.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(b=>`<option value="${b.id}">${esc(b.n)}</option>`).join('');if([...$('fbank').options].some(o=>o.value===v))$('fbank').value=v};$('ftype').onchange=fopts;
 $('lprod').onchange=e=>{S.lprod=e.target.value;[S.lamt,S.lyrs]=L[S.lprod].def;lset();draw()};$('lbank').onchange=e=>{S.lbank=e.target.value;lset();draw()};
-for(const k of['lamt','lyrs','lrate'])$(k).oninput=e=>{S[k]=e.target.value;calc()};
+for(const k of['lamt','lyrs','lrate'])$(k).oninput=e=>{S[k]=e.target.value;if(k==='lrate')S.lown=true;calc()};
 $('ld').onclose=()=>loanId=null;
 $('lcalc').onclick=()=>{if(S.lprod!==S.prod)[S.lamt,S.lyrs]=L[S.prod].def;S.lprod=S.prod;S.lbank=loanId;S.cm='loan';lset();$('ld').close();go('calculator')};
 $('lf').onsubmit=e=>{e.preventDefault();const r=num($('lnew').value);if(!(r>0&&r<=40)){$('lerr').textContent='Enter a rate between 0 and 40.';return}$('lerr').textContent='';const at=Date.now();put('rate-'+at,{kind:'rate',prod:S.prod,bank:loanId,rate:r,old:lr(S.prod,lender(S.prod,loanId)),at});$('lnew').value='';if(S.lprod===S.prod&&S.lbank===loanId){lset();draw()}};
@@ -452,10 +329,9 @@ $('ff').onsubmit=e=>{e.preventDefault();const d={...($('ftype').value==='fd'?{ki
  $('ferr').textContent=er;if(er)return;put(editId||'fd-'+Date.now(),d);$('fdd').close()};
 const F=['ftype','fbank','famt','frate','fdate','fmon'];
 function start(d){if(d&&d.S)Object.assign(S,d.S);const h=location.hash.slice(1);if(['rates','calculator','deposits'].includes(h))S.tab=h;
- $('q').value=S.q;$('camt').value=S.amt;$('cbank').value=S.bank;$('cten').value=S.cten;const kr=S.lrate;lset();if(kr){S.lrate=kr;$('lrate').value=kr}draw();
+ $('q').value=S.q;$('camt').value=S.amt;$('cbank').value=S.bank;$('cten').value=S.cten;const kr=S.lown&&S.lrate;lset();if(kr){S.lrate=kr;S.lown=true;$('lrate').value=kr}draw();
  if(d&&d.f){form();F.forEach((k,i)=>{$(k).value=d.f[i];if(k==='ftype')fopts()});editId=d.e}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,e:editId,f:$('fdd').open?F.map(k=>$(k).value):null}));
-hot?.ready?hot.ready(start):start(hot?.data);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['rates','calculator','deposits'].includes(h)&&h!==S.tab){S.tab=h;draw()}});
 const off='Saving is unavailable in this view, so anything you add will be lost when you close it. Sign in to Claude to keep it.';
 if(local){try{docs=new Map(JSON.parse(localStorage.getItem('fd-docs')||'[]'))}catch(e){}$('sync').textContent='Saved in this browser only.';draw()}
@@ -464,6 +340,10 @@ else (async()=>{const timer=setTimeout(()=>$('sync').textContent=off,10000);
   const path='data/users/'+id;
   db.collection(path).onSnapshot(s=>{clearTimeout(timer);const first=!store;const mine=first?[...docs]:[];store={db,path};docs=new Map(s.docs.map(d=>[d.id,d.data()]));mine.forEach(([k,v])=>{if(!docs.has(k))put(k,v)});$('sync').textContent='Saved privately to your account.';draw()},()=>{clearTimeout(timer);$('sync').textContent=off});
  }catch(e){clearTimeout(timer);$('sync').textContent=off}})();
-fresh();
+$('refresh').onclick=refreshRates;$('retry').onclick=()=>boot();
+async function boot(){$('fail').hidden=true;const j=await load();document.body.classList.toggle('nodata',!j);if(!j){$('fail').hidden=false;return}build(j);hot?.ready?hot.ready(start):start(hot?.data)}
+await boot();
+// Coming back to the app after a while: fetch newer rates quietly.
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&auto&&Date.now()-auto.updated>12*36e5&&!document.querySelector('dialog[open]')){const j=await load();if(j&&j.updated!==auto.updated){build(j);if(!S.lown)lset();draw()}}});
 }
 </script></body></html>
