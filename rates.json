@@ -1,61 +1,37 @@
 {
  "by": "gemini-3.5-flash-lite",
- "updated": 1798660675272,
+ "updated": 1798664650074,
  "checked": {
-  "fd": 1798660675272,
-  "home": 1798660675272,
-  "car": 1798660675272,
-  "personal": 1798660675272,
-  "edu": 1798660675272,
-  "lap": 1798660675272
+  "fd": 1798664650074,
+  "home": 1798664650074,
+  "car": 1798664650074,
+  "personal": 1798664650074,
+  "edu": 1798664650074,
+  "lap": 1798664650074
  },
  "sources": {
   "fd": [
+   "https://ratescan.in/fixed-deposit/",
    "https://www.paisabazaar.com/fixed-deposit/"
   ],
   "home": [
-   "https://ratescan.in/bank/uco/",
-   "https://ratescan.in/bank/iob/",
-   "https://www.paisabazaar.com/home-loan/interest-rates/"
+   "https://ratescan.in/loans/home-loan/"
   ],
   "car": [
-   "https://ratescan.in/bank/iob/",
-   "https://ratescan.in/bank/psb/",
-   "https://ratescan.in/bank/pnb/",
-   "https://ratescan.in/bank/boi/",
-   "https://ratescan.in/bank/uco/",
-   "https://flipit.money/calculators/car-loan-interest-rates",
-   "https://ratescan.in/bank/central/",
-   "https://ratescan.in/bank/indian/"
+   "https://ratescan.in/loans/car-loan/"
   ],
   "personal": [
-   "https://ratescan.in/bank/uco/",
-   "https://ratescan.in/bank/iob/",
-   "https://ratescan.in/bank/central/",
-   "https://www.paisabazaar.com/personal-loan/interest-rates/"
+   "https://ratescan.in/loans/personal-loan/"
   ],
   "edu": [
    "https://ratescan.in/loans/education-loan/"
   ],
   "lap": [
-   "https://ratescan.in/bank/boi/",
-   "https://ratescan.in/bank/pnb/",
-   "https://ratescan.in/bank/union/",
-   "https://ratescan.in/bank/canara/",
-   "https://ratescan.in/bank/psb/",
-   "https://ratescan.in/bank/uco/",
-   "https://ratescan.in/bank/iob/",
-   "https://ratescan.in/loans/loan-against-property/",
-   "https://ratescan.in/bank/sbi/",
-   "https://ratescan.in/bank/indian/"
+   "https://ratescan.in/loans/loan-against-property/"
   ]
  },
  "changes": [],
- "held": {
-  "fd/csb-bank/y1": 7.85,
-  "fd/csb-bank/s_y1": 8.1,
-  "edu/icici-bank/min": 8.5
- },
+ "held": {},
  "fd": {
   "bank-of-baroda": {
    "n": "Bank of Baroda",
@@ -71,7 +47,9 @@
     6.75,
     6.9
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/bob/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "bank-of-india": {
    "n": "Bank of India",
@@ -87,7 +65,9 @@
     7.25,
     6.75
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/boi/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "bank-of-maharashtra": {
    "n": "Bank of Maharashtra",
@@ -103,7 +83,9 @@
     6.85,
     6.75
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/maha/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "canara-bank": {
    "n": "Canara Bank",
@@ -119,7 +101,9 @@
     6.75,
     6.75
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/canara/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "central-bank-of-india": {
    "n": "Central Bank of India",
@@ -135,7 +119,9 @@
     7,
     7
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/central/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "indian-bank": {
    "n": "Indian Bank",
@@ -151,7 +137,9 @@
     6.55,
     6.5
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/indian/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "indian-overseas-bank": {
    "n": "Indian Overseas Bank",
@@ -167,7 +155,9 @@
     6.6,
     6.6
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/iob/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "punjab-sind-bank": {
    "n": "Punjab & Sind Bank",
@@ -178,12 +168,14 @@
     5.95
    ],
    "s": [
-    7.4,
+    7.6,
     6.35,
     6.35,
     6.45
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/psb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "punjab-national-bank": {
    "n": "Punjab National Bank",
@@ -194,12 +186,14 @@
     6.35
    ],
    "s": [
-    7.3,
-    6.75,
+    7.5,
+    7,
     6.8,
     6.85
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/pnb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "state-bank-of-india": {
    "n": "State Bank of India",
@@ -213,9 +207,11 @@
     7.25,
     7,
     6.8,
-    6.85
+    7.05
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/sbi/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "uco-bank": {
    "n": "UCO Bank",
@@ -231,7 +227,9 @@
     6.75,
     6.5
    ],
-   "at": 1798660675272
+   "at": 1798660675272,
+   "src": "https://ratescan.in/bank/uco/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "union-bank-of-india": {
    "n": "Union Bank of India",
@@ -247,7 +245,9 @@
     6.8,
     6.8
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/union/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "post-office": {
    "n": "Post Office",
@@ -279,7 +279,9 @@
     7.65,
     7.65
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/axis/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "bandhan-bank": {
    "n": "Bandhan Bank",
@@ -295,7 +297,9 @@
     7.75,
     6.6
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/bandhan/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "city-union-bank": {
    "n": "City Union Bank",
@@ -311,23 +315,27 @@
     7,
     6.75
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/cityunion/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "csb-bank": {
    "n": "CSB Bank",
    "g": [
     8,
-    5,
+    7.85,
     5.75,
     5.75
    ],
    "s": [
     8.25,
-    5.25,
+    8.1,
     6,
     6
    ],
-   "at": 1798660675272
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/csb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "dbs-bank": {
    "n": "DBS Bank",
@@ -343,7 +351,9 @@
     7.4,
     7.15
    ],
-   "at": 1798660675272
+   "at": 1798660675272,
+   "src": "https://www.paisabazaar.com/fixed-deposit/",
+   "seen": 1798664650074
   },
   "dcb-bank": {
    "n": "DCB Bank",
@@ -359,7 +369,9 @@
     7.25,
     8
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/dcb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "dhanlaxmi-bank": {
    "n": "Dhanlaxmi Bank",
@@ -375,23 +387,27 @@
     7,
     7
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/dhanlaxmi/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "federal-bank": {
    "n": "Federal Bank",
    "g": [
-    7.05,
+    7.15,
     6.5,
-    6.6,
-    6.6
+    7.15,
+    6.75
    ],
    "s": [
-    7.65,
+    7.75,
     7.1,
-    7.2,
-    7.2
+    7.75,
+    7.35
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/federal/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "hdfc-bank": {
    "n": "HDFC Bank",
@@ -407,7 +423,9 @@
     7.5,
     7.25
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/hdfc/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "icici-bank": {
    "n": "ICICI Bank",
@@ -423,7 +441,9 @@
     7.5,
     7.25
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/icici/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "idbi-bank": {
    "n": "IDBI Bank",
@@ -435,11 +455,13 @@
    ],
    "s": [
     7.5,
-    6.9,
+    6.95,
     7,
     7.35
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/idbi/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "idfc-first-bank": {
    "n": "IDFC FIRST Bank",
@@ -455,7 +477,9 @@
     7.35,
     7
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/idfcfirst/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "indusind-bank": {
    "n": "IndusInd Bank",
@@ -471,7 +495,9 @@
     7.85,
     7.15
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/indusind/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "jammu-kashmir-bank": {
    "n": "Jammu & Kashmir Bank",
@@ -482,12 +508,14 @@
     6.75
    ],
    "s": [
-    7.25,
-    7.1,
+    7.4,
+    7.2,
     7.2,
     7.25
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/jk/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "karnataka-bank": {
    "n": "Karnataka Bank",
@@ -503,7 +531,9 @@
     6.55,
     6.55
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/karnataka/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "karur-vysya-bank": {
    "n": "Karur Vysya Bank",
@@ -519,7 +549,9 @@
     7.3,
     7.3
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/kvb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "kotak-mahindra-bank": {
    "n": "Kotak Mahindra Bank",
@@ -535,23 +567,27 @@
     7.25,
     7.25
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/kotak/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "nainital-bank": {
    "n": "Nainital Bank",
    "g": [
-    6.6,
-    6.3,
+    6.9,
+    6.4,
     6.25,
     5.75
    ],
    "s": [
-    7.1,
-    6.8,
+    7.4,
+    6.9,
     6.75,
     6.25
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/nainital/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "rbl-bank": {
    "n": "RBL Bank",
@@ -567,7 +603,9 @@
     7.9,
     7.2
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/rbl/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "sbm-bank": {
    "n": "SBM Bank",
@@ -583,7 +621,9 @@
     7.6,
     7.5
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://www.paisabazaar.com/fixed-deposit/",
+   "seen": 1798664650074
   },
   "south-indian-bank": {
    "n": "South Indian Bank",
@@ -599,7 +639,9 @@
     6.65,
     6.5
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/southindian/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "tamilnad-mercantile-bank": {
    "n": "Tamilnad Mercantile Bank",
@@ -615,15 +657,17 @@
     7.5,
     7.5
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/tmb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "yes-bank": {
    "n": "YES Bank",
    "g": [
     7.5,
-    6.75,
+    7,
     7.25,
-    6.75
+    7
    ],
    "s": [
     8,
@@ -631,7 +675,9 @@
     7.75,
     7.75
    ],
-   "at": 1798660675272
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/yes/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "au-small-finance-bank": {
    "n": "AU Small Finance Bank",
@@ -647,23 +693,27 @@
     7.75,
     7.25
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/au/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "capital-small-finance-bank": {
    "n": "Capital Small Finance Bank",
    "g": [
-    7.6,
-    7,
+    7.4,
+    7.4,
     7,
     7
    ],
    "s": [
-    8.1,
-    7.5,
+    7.9,
+    7.9,
     7.5,
     7.5
    ],
-   "at": 1798660675272
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/capitalsfb/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "equitas-small-finance-bank": {
    "n": "Equitas Small Finance Bank",
@@ -679,7 +729,9 @@
     7.75,
     7.65
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/equitas/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "esaf-small-finance-bank": {
    "n": "ESAF Small Finance Bank",
@@ -695,7 +747,9 @@
     6.5,
     6.25
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/esaf/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "jana-small-finance-bank": {
    "n": "Jana Small Finance Bank",
@@ -711,23 +765,27 @@
     8.75,
     8
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/jana/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "shivalik-small-finance-bank": {
    "n": "Shivalik Small Finance Bank",
    "g": [
-    8,
+    8.05,
     6,
     7.5,
     6.25
    ],
    "s": [
-    8.25,
+    8.3,
     6.25,
     7.75,
     6.5
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/shivalik/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "suryoday-small-finance-bank": {
    "n": "Suryoday Small Finance Bank",
@@ -743,7 +801,9 @@
     7.4,
     8.5
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/suryoday/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "ujjivan-small-finance-bank": {
    "n": "Ujjivan Small Finance Bank",
@@ -759,7 +819,9 @@
     7.75,
     7.7
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/ujjivan/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "unity-small-finance-bank": {
    "n": "Unity Small Finance Bank",
@@ -770,12 +832,14 @@
     6.75
    ],
    "s": [
-    8,
+    8.5,
     8,
     7.25,
     7.25
    ],
-   "at": 0
+   "at": 1798664650074,
+   "src": "https://ratescan.in/bank/unity/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   },
   "utkarsh-small-finance-bank": {
    "n": "Utkarsh Small Finance Bank",
@@ -791,7 +855,9 @@
     7.65,
     7.4
    ],
-   "at": 0
+   "at": 0,
+   "src": "https://ratescan.in/bank/utkarsh/fixed-deposit-interest-rates/",
+   "seen": 1798664650074
   }
  },
  "loans": {
@@ -800,49 +866,65 @@
     "n": "UCO Bank",
     "r": 7.9,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/uco/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-overseas-bank": {
     "n": "Indian Overseas Bank",
     "r": 7.95,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/iob/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "central-bank-of-india": {
     "n": "Central Bank of India",
     "r": 7.75,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/central/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-maharashtra": {
     "n": "Bank of Maharashtra",
     "r": 7.75,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/maha/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idfc-first-bank": {
     "n": "IDFC FIRST Bank",
     "r": 7.75,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/idfcfirst/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-india": {
     "n": "Bank of India",
     "r": 7.85,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/boi/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-bank": {
     "n": "Indian Bank",
     "r": 7.85,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/indian/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "union-bank-of-india": {
     "n": "Union Bank of India",
     "r": 7.85,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/union/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "aditya-birla-capital": {
     "n": "Aditya Birla Capital",
@@ -854,175 +936,233 @@
     "n": "Bank of Baroda",
     "r": 7.9,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bob/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "federal-bank": {
     "n": "Federal Bank",
     "r": 7.9,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/federal/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "karnataka-bank": {
     "n": "Karnataka Bank",
     "r": 7.9,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/karnataka/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "lic-housing-finance": {
     "n": "LIC Housing Finance",
-    "r": 7.9,
+    "r": 7.15,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/lic-housing-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "canara-bank": {
     "n": "Canara Bank",
-    "r": 7.95,
+    "r": 7.9,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/canara/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-national-bank": {
     "n": "Punjab National Bank",
     "r": 7.95,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/pnb/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "axis-bank": {
     "n": "Axis Bank",
-    "r": 8,
+    "r": 8.4,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/axis/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "state-bank-of-india": {
     "n": "State Bank of India",
     "r": 8,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/sbi/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "jammu-kashmir-bank": {
     "n": "Jammu & Kashmir Bank",
-    "r": 8.1,
+    "r": 8.25,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/jk/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "kotak-mahindra-bank": {
     "n": "Kotak Mahindra Bank",
-    "r": 8.1,
+    "r": 8.25,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/kotak/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-sind-bank": {
     "n": "Punjab & Sind Bank",
     "r": 8.1,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/psb/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "godrej-housing-finance": {
     "n": "Godrej Housing Finance",
-    "r": 8.15,
+    "r": 7.85,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/godrej-housing-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "hsbc-india": {
     "n": "HSBC India",
-    "r": 8.15,
+    "r": 7.6,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/hsbc/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bajaj-housing-finance": {
     "n": "Bajaj Housing Finance",
     "r": 8.2,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bajaj-housing-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "gic-housing-finance": {
     "n": "GIC Housing Finance",
     "r": 8.2,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/gic-housing-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "hdfc-bank": {
     "n": "HDFC Bank",
-    "r": 8.2,
+    "r": 8.6,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/hdfc/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idbi-bank": {
     "n": "IDBI Bank",
-    "r": 8.25,
+    "r": 8,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/idbi/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "l-t-finance": {
     "n": "L&T Finance",
-    "r": 8.25,
+    "r": 7.95,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/lt-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "tata-capital-housing-finance": {
     "n": "Tata Capital Housing Finance",
     "r": 8.35,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/tata-capital-housing-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "icici-bank": {
     "n": "ICICI Bank",
-    "r": 8.45,
+    "r": 9.15,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/icici/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "yes-bank": {
     "n": "YES Bank",
     "r": 8.65,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/yes/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "deutsche-bank-india": {
     "n": "Deutsche Bank India",
     "r": 8.75,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/deutsche/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "pnb-housing-finance": {
     "n": "PNB Housing Finance",
-    "r": 8.75,
+    "r": 8.5,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/pnb-housing-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bandhan-bank": {
     "n": "Bandhan Bank",
-    "r": 8.8,
+    "r": 9.3,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/bandhan/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "rbl-bank": {
     "n": "RBL Bank",
     "r": 9,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/rbl/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "standard-chartered-india": {
     "n": "Standard Chartered India",
-    "r": 9.3,
+    "r": 7.8,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/sc/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "city-union-bank": {
     "n": "City Union Bank",
-    "r": 9.4,
+    "r": 8.25,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/cityunion/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "south-indian-bank": {
     "n": "South Indian Bank",
-    "r": 9.4,
+    "r": 7.5,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/southindian/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "dcb-bank": {
     "n": "DCB Bank",
     "r": 9.75,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/dcb/home-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "aadhar-housing-finance": {
     "n": "Aadhar Housing Finance",
@@ -1034,7 +1174,9 @@
     "n": "Piramal Finance",
     "r": 9.99,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/piramal-finance/home-loan-interest-rates/",
+    "seen": 1798664650074
    }
   },
   "car": {
@@ -1042,249 +1184,331 @@
     "n": "Indian Overseas Bank",
     "r": 8.2,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/iob/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-sind-bank": {
     "n": "Punjab & Sind Bank",
     "r": 8.3,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/psb/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-national-bank": {
     "n": "Punjab National Bank",
     "r": 8.35,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/pnb/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-india": {
     "n": "Bank of India",
     "r": 8.35,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/boi/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idbi-bank": {
     "n": "IDBI Bank",
-    "r": 8,
-    "m": 9.15,
-    "at": 0
+    "r": 8.4,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/idbi/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-maharashtra": {
     "n": "Bank of Maharashtra",
     "r": 8.2,
     "m": 12.5,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/maha/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "uco-bank": {
     "n": "UCO Bank",
     "r": 8.1,
     "m": 10.75,
-    "at": 1798660675272
+    "at": 1798660675272,
+    "src": "https://ratescan.in/bank/uco/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "canara-bank": {
     "n": "Canara Bank",
     "r": 8.2,
     "m": 11.45,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/canara/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "central-bank-of-india": {
     "n": "Central Bank of India",
     "r": 8.25,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/central/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-bank": {
     "n": "Indian Bank",
     "r": 8.25,
     "m": 9.65,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/indian/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "union-bank-of-india": {
     "n": "Union Bank of India",
     "r": 8.25,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/union/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-baroda": {
     "n": "Bank of Baroda",
     "r": 8.35,
     "m": 12.05,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bob/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "hdfc-bank": {
     "n": "HDFC Bank",
     "r": 8.4,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/hdfc/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "icici-bank": {
     "n": "ICICI Bank",
-    "r": 8.4,
+    "r": 8.95,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/icici/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "state-bank-of-india": {
     "n": "State Bank of India",
-    "r": 8.45,
-    "m": 9.5,
-    "at": 0
+    "r": 8.55,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/sbi/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "axis-bank": {
     "n": "Axis Bank",
     "r": 8.85,
     "m": 11.7,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/axis/car-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idfc-first-bank": {
     "n": "IDFC FIRST Bank",
     "r": 8.99,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/idfcfirst/car-loan-interest-rates/",
+    "seen": 1798664650074
    }
   },
   "personal": {
    "bank-of-maharashtra": {
     "n": "Bank of Maharashtra",
-    "r": 10,
-    "m": 15.25,
-    "at": 0
+    "r": 10.5,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/maha/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "uco-bank": {
     "n": "UCO Bank",
     "r": 10.7,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/uco/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-overseas-bank": {
     "n": "Indian Overseas Bank",
     "r": 11,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/iob/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "central-bank-of-india": {
     "n": "Central Bank of India",
     "r": 11.1,
     "m": 12.5,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/central/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bandhan-bank": {
     "n": "Bandhan Bank",
-    "r": 8.86,
+    "r": 9.99,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/bandhan/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-bank": {
     "n": "Indian Bank",
-    "r": 9,
+    "r": 10.4,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/indian/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "union-bank-of-india": {
     "n": "Union Bank of India",
-    "r": 9.15,
-    "m": 12.9,
-    "at": 0
+    "r": 9.65,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/union/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-sind-bank": {
     "n": "Punjab & Sind Bank",
-    "r": 9.9,
+    "r": 10.4,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/psb/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "canara-bank": {
     "n": "Canara Bank",
-    "r": 9.95,
-    "m": 16,
-    "at": 0
+    "r": 10.45,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/canara/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idfc-first-bank": {
     "n": "IDFC FIRST Bank",
     "r": 9.99,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/idfcfirst/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "state-bank-of-india": {
     "n": "State Bank of India",
     "r": 10,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/sbi/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bajaj-finance": {
     "n": "Bajaj Finance",
     "r": 10,
     "m": 30.5,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bajaj-finance/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "kotak-mahindra-bank": {
     "n": "Kotak Mahindra Bank",
-    "r": 10.1,
+    "r": 9.99,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/kotak/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "axis-bank": {
     "n": "Axis Bank",
-    "r": 10.24,
+    "r": 9.4,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/axis/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "hdfc-bank": {
     "n": "HDFC Bank",
-    "r": 10.25,
+    "r": 10.65,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/hdfc/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "icici-bank": {
     "n": "ICICI Bank",
-    "r": 10.35,
+    "r": 10.25,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/icici/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-baroda": {
     "n": "Bank of Baroda",
-    "r": 10.4,
+    "r": 10.9,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/bob/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "federal-bank": {
     "n": "Federal Bank",
-    "r": 10.49,
+    "r": 11.75,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/federal/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indusind-bank": {
     "n": "IndusInd Bank",
-    "r": 10.5,
+    "r": 10.49,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/indusind/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "yes-bank": {
     "n": "YES Bank",
-    "r": 10.5,
+    "r": 10.85,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/yes/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-national-bank": {
     "n": "Punjab National Bank",
-    "r": 10.5,
-    "m": 17.05,
-    "at": 0
+    "r": 8.85,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/pnb/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "tata-capital": {
     "n": "Tata Capital",
     "r": 10.99,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/tata-capital/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-india": {
     "n": "Bank of India",
-    "r": 11.1,
-    "m": 16.15,
-    "at": 0
+    "r": 11.6,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/boi/personal-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "jammu-kashmir-bank": {
     "n": "Jammu & Kashmir Bank",
-    "r": 12,
+    "r": 12.1,
     "m": 0,
-    "at": 0
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/jk/personal-loan-interest-rates/",
+    "seen": 1798664650074
    }
   },
   "edu": {
@@ -1292,7 +1516,9 @@
     "n": "Central Bank of India",
     "r": 7.45,
     "m": 10.5,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/central/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-national-bank": {
     "n": "Punjab National Bank",
@@ -1304,37 +1530,49 @@
     "n": "Bank of Maharashtra",
     "r": 7.6,
     "m": 10.8,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/maha/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-india": {
     "n": "Bank of India",
     "r": 7.6,
     "m": 12.35,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/boi/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "state-bank-of-india": {
     "n": "State Bank of India",
     "r": 7.65,
     "m": 10.65,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/sbi/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "uco-bank": {
     "n": "UCO Bank",
     "r": 7.65,
     "m": 11.25,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/uco/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idbi-bank": {
     "n": "IDBI Bank",
     "r": 7.7,
     "m": 11.5,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/idbi/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-bank": {
     "n": "Indian Bank",
     "r": 7.8,
     "m": 11.45,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/indian/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-baroda": {
     "n": "Bank of Baroda",
@@ -1346,37 +1584,49 @@
     "n": "Union Bank of India",
     "r": 7.85,
     "m": 10.75,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/union/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "canara-bank": {
     "n": "Canara Bank",
     "r": 8,
     "m": 10.85,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/canara/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-overseas-bank": {
     "n": "Indian Overseas Bank",
     "r": 8.25,
     "m": 13,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/iob/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "dhanlaxmi-bank": {
     "n": "Dhanlaxmi Bank",
     "r": 8.25,
     "m": 14.75,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/dhanlaxmi/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-sind-bank": {
     "n": "Punjab & Sind Bank",
     "r": 8.4,
     "m": 10.9,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/psb/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "idfc-first-bank": {
     "n": "IDFC FIRST Bank",
     "r": 9.5,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/idfcfirst/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "credila": {
     "n": "Credila",
@@ -1386,9 +1636,11 @@
    },
    "icici-bank": {
     "n": "ICICI Bank",
-    "r": 9.85,
-    "m": 12.5,
-    "at": 0
+    "r": 8.5,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/icici/education-loan-interest-rates/",
+    "seen": 1798664650074
    },
    "axis-bank": {
     "n": "Axis Bank",
@@ -1408,157 +1660,209 @@
     "n": "Bank of India",
     "r": 9.6,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/boi/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-national-bank": {
     "n": "Punjab National Bank",
     "r": 9.7,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/pnb/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "union-bank-of-india": {
     "n": "Union Bank of India",
     "r": 9.7,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/union/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "canara-bank": {
     "n": "Canara Bank",
     "r": 9.8,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/canara/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "punjab-sind-bank": {
     "n": "Punjab & Sind Bank",
     "r": 9.85,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/psb/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-maharashtra": {
     "n": "Bank of Maharashtra",
-    "r": 9.95,
-    "m": 10.95,
-    "at": 0
+    "r": 10.45,
+    "m": 0,
+    "at": 1798664650074,
+    "src": "https://ratescan.in/bank/maha/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "uco-bank": {
     "n": "UCO Bank",
     "r": 10,
     "m": 12,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/uco/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-overseas-bank": {
     "n": "Indian Overseas Bank",
     "r": 10.4,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/iob/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "bajaj-finance": {
     "n": "Bajaj Finance",
     "r": 7.5,
     "m": 14.75,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bajaj-finance/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "standard-chartered-india": {
     "n": "Standard Chartered India",
     "r": 8.25,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/sc/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "hsbc-india": {
     "n": "HSBC India",
     "r": 8.6,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/hsbc/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "idfc-first-bank": {
     "n": "IDFC FIRST Bank",
     "r": 8.75,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/idfcfirst/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "federal-bank": {
     "n": "Federal Bank",
     "r": 8.8,
     "m": 11.25,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/federal/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "tata-capital-housing-finance": {
     "n": "Tata Capital Housing Finance",
     "r": 9,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/tata-capital-housing-finance/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "axis-bank": {
     "n": "Axis Bank",
     "r": 9.15,
     "m": 10.65,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/axis/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "hdfc-bank": {
     "n": "HDFC Bank",
     "r": 9.15,
     "m": 18,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/hdfc/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "lic-housing-finance": {
     "n": "LIC Housing Finance",
     "r": 9.25,
     "m": 10.6,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/lic-housing-finance/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "central-bank-of-india": {
     "n": "Central Bank of India",
     "r": 9.4,
     "m": 13,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/central/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "bajaj-housing-finance": {
     "n": "Bajaj Housing Finance",
     "r": 9.45,
     "m": 12.05,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bajaj-housing-finance/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "godrej-housing-finance": {
     "n": "Godrej Housing Finance",
     "r": 9.5,
     "m": 0,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/godrej-housing-finance/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "gic-housing-finance": {
     "n": "GIC Housing Finance",
     "r": 9.5,
     "m": 12.1,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/gic-housing-finance/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "deutsche-bank-india": {
     "n": "Deutsche Bank India",
     "r": 9.5,
     "m": 11.75,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/deutsche/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "bank-of-baroda": {
     "n": "Bank of Baroda",
     "r": 9.65,
     "m": 12.25,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/bob/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "state-bank-of-india": {
     "n": "State Bank of India",
     "r": 9.7,
     "m": 11.25,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/sbi/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "indian-bank": {
     "n": "Indian Bank",
     "r": 9.7,
     "m": 11.6,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/indian/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    },
    "icici-bank": {
     "n": "ICICI Bank",
     "r": 11.35,
     "m": 13,
-    "at": 0
+    "at": 0,
+    "src": "https://ratescan.in/bank/icici/loan-against-property-interest-rates/",
+    "seen": 1798664650074
    }
   }
  }
