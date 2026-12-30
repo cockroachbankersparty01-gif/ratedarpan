@@ -1,10 +1,11 @@
 name: Update rates
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node update.mjs || true
-      - run: |
-          node -e "const d=JSON.parse(require('fs').readFileSync('rates.json'));for(const[k,e]of Object.entries(d.fd))console.log('Z',k,JSON.stringify([e.g,e.s,e.c,e.a,e.ver?new Date(e.ver).toISOString().slice(5,10):0]));for(const p in d.loans)console.log('L',p,Object.entries(d.loans[p]).map(([k,e])=>k+' '+e.r+(e.c==2?'=':'')+(e.a?'/'+e.a:'')).join('; '));console.log('Q',JSON.stringify([d.repo,d.held,d.changes]))"
+      - run: node update.mjs
+      - run: git config user.name rate-bot && git config user.email rate-bot@users.noreply.github.com && git add rates.json && git commit -m "Trial data [skip ci]" && git push
