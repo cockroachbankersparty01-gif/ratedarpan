@@ -1,10 +1,214 @@
 {
- "by": null,
- "updated": null,
- "checked": {},
- "sources": {},
- "changes": [],
- "held": {},
+ "by": "gemini-3.5-flash-lite",
+ "updated": 1798660675272,
+ "checked": {
+  "fd": 1798660675272,
+  "home": 1798660675272,
+  "car": 1798660675272,
+  "personal": 1798660675272,
+  "edu": 1798660675272,
+  "lap": 1798660675272
+ },
+ "sources": {
+  "fd": [
+   "https://www.paisabazaar.com/fixed-deposit/"
+  ],
+  "home": [
+   "https://ratescan.in/bank/uco/",
+   "https://ratescan.in/bank/iob/",
+   "https://www.paisabazaar.com/home-loan/interest-rates/"
+  ],
+  "car": [
+   "https://ratescan.in/bank/iob/",
+   "https://ratescan.in/bank/psb/",
+   "https://ratescan.in/bank/pnb/",
+   "https://ratescan.in/bank/boi/",
+   "https://ratescan.in/bank/uco/",
+   "https://flipit.money/calculators/car-loan-interest-rates",
+   "https://ratescan.in/bank/central/",
+   "https://ratescan.in/bank/indian/"
+  ],
+  "personal": [
+   "https://ratescan.in/bank/uco/",
+   "https://ratescan.in/bank/iob/",
+   "https://ratescan.in/bank/central/",
+   "https://www.paisabazaar.com/personal-loan/interest-rates/"
+  ],
+  "edu": [
+   "https://ratescan.in/loans/education-loan/"
+  ],
+  "lap": [
+   "https://ratescan.in/bank/boi/",
+   "https://ratescan.in/bank/pnb/",
+   "https://ratescan.in/bank/union/",
+   "https://ratescan.in/bank/canara/",
+   "https://ratescan.in/bank/psb/",
+   "https://ratescan.in/bank/uco/",
+   "https://ratescan.in/bank/iob/",
+   "https://ratescan.in/loans/loan-against-property/",
+   "https://ratescan.in/bank/sbi/",
+   "https://ratescan.in/bank/indian/"
+  ]
+ },
+ "changes": [
+  {
+   "prod": "edu",
+   "bank": "yes-bank",
+   "what": "",
+   "old": 10.5,
+   "now": 10.25,
+   "at": 1798660675272
+  },
+  {
+   "prod": "car",
+   "bank": "uco-bank",
+   "what": "",
+   "old": 8.2,
+   "now": 8.1,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "capital-small-finance-bank",
+   "what": "best rate senior",
+   "old": 7.9,
+   "now": 8.1,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "capital-small-finance-bank",
+   "what": "best rate",
+   "old": 7.4,
+   "now": 7.6,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "yes-bank",
+   "what": "5 years senior",
+   "old": 7.5,
+   "now": 7.75,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "yes-bank",
+   "what": "1 year senior",
+   "old": 7.25,
+   "now": 7.5,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "5 years senior",
+   "old": 6.75,
+   "now": 7.15,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "5 years",
+   "old": 6.25,
+   "now": 6.65,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "3 years senior",
+   "old": 7,
+   "now": 7.4,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "3 years",
+   "old": 6.5,
+   "now": 6.9,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "1 year senior",
+   "old": 6.75,
+   "now": 7.1,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "1 year",
+   "old": 6.25,
+   "now": 6.6,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "best rate senior",
+   "old": 7,
+   "now": 7.4,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "dbs-bank",
+   "what": "best rate",
+   "old": 6.5,
+   "now": 6.9,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "csb-bank",
+   "what": "best rate senior",
+   "old": 7.75,
+   "now": 8.25,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "csb-bank",
+   "what": "best rate",
+   "old": 7.5,
+   "now": 8,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "uco-bank",
+   "what": "3 years senior",
+   "old": 6.5,
+   "now": 6.75,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "uco-bank",
+   "what": "1 year senior",
+   "old": 6.35,
+   "now": 6.5,
+   "at": 1798660675272
+  },
+  {
+   "prod": "fd",
+   "bank": "uco-bank",
+   "what": "best rate senior",
+   "old": 7.1,
+   "now": 7.35,
+   "at": 1798660675272
+  }
+ ],
+ "held": {
+  "fd/csb-bank/y1": 7.85,
+  "fd/csb-bank/s_y1": 8.1,
+  "edu/icici-bank/min": 8.5
+ },
  "fd": {
   "bank-of-baroda": {
    "n": "Bank of Baroda",
@@ -175,12 +379,12 @@
     6
    ],
    "s": [
-    7.1,
-    6.35,
+    7.35,
     6.5,
+    6.75,
     6.5
    ],
-   "at": 0
+   "at": 1798660675272
   },
   "union-bank-of-india": {
    "n": "Union Bank of India",
@@ -265,34 +469,34 @@
   "csb-bank": {
    "n": "CSB Bank",
    "g": [
-    7.5,
+    8,
     5,
     5.75,
     5.75
    ],
    "s": [
-    7.75,
+    8.25,
     5.25,
     6,
     6
    ],
-   "at": 0
+   "at": 1798660675272
   },
   "dbs-bank": {
    "n": "DBS Bank",
    "g": [
-    6.5,
-    6.25,
-    6.5,
-    6.25
+    6.9,
+    6.6,
+    6.9,
+    6.65
    ],
    "s": [
-    7,
-    6.75,
-    7,
-    6.75
+    7.4,
+    7.1,
+    7.4,
+    7.15
    ],
-   "at": 0
+   "at": 1798660675272
   },
   "dcb-bank": {
    "n": "DCB Bank",
@@ -576,11 +780,11 @@
    ],
    "s": [
     8,
-    7.25,
+    7.5,
     7.75,
-    7.5
+    7.75
    ],
-   "at": 0
+   "at": 1798660675272
   },
   "au-small-finance-bank": {
    "n": "AU Small Finance Bank",
@@ -601,18 +805,18 @@
   "capital-small-finance-bank": {
    "n": "Capital Small Finance Bank",
    "g": [
-    7.4,
+    7.6,
     7,
     7,
     7
    ],
    "s": [
-    7.9,
+    8.1,
     7.5,
     7.5,
     7.5
    ],
-   "at": 0
+   "at": 1798660675272
   },
   "equitas-small-finance-bank": {
    "n": "Equitas Small Finance Bank",
@@ -1025,9 +1229,9 @@
    },
    "uco-bank": {
     "n": "UCO Bank",
-    "r": 8.2,
+    "r": 8.1,
     "m": 10.75,
-    "at": 0
+    "at": 1798660675272
    },
    "canara-bank": {
     "n": "Canara Bank",
@@ -1347,9 +1551,9 @@
    },
    "yes-bank": {
     "n": "YES Bank",
-    "r": 10.5,
-    "m": 12.75,
-    "at": 0
+    "r": 10.25,
+    "m": 12.5,
+    "at": 1798660675272
    }
   },
   "lap": {
