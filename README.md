@@ -9,6 +9,7 @@ Live app: https://cockroachbankersparty01-gif.github.io/ratedarpan/
 Every Monday at about 6:07 am India time, a GitHub Actions job runs the tests, reads each bank's rates and publishes the app. GitHub can start scheduled jobs late or miss one, so Tuesday and Wednesday are backups that only run if no check worked in the last 4 days.
 
 - **Source:** RateScan, which reads each bank's own rate page. Fixed deposits, home loans and personal loans are also compared with Paisabazaar.
+- **Every tenure:** each bank's full list of tenures is saved, special ones such as 444 days included, and shown when its tile is tapped.
 - **Two readers:** fixed rules read every number. Gemini then reads the same tables separately. It can confirm or question a figure, but never sets one. If they differ on a changed rate, the earlier rate stays unless Paisabazaar or the next run confirms the new one. If Gemini is unavailable, the update carries on with the fixed rules.
 - **Fixed rules:** numbers are read from the printed tables. A tenure is only used if it covers exactly 1, 3 or 5 years, for ordinary deposits under 3 crore rupees.
 - **Checks:** a figure is refused if it is empty, negative or out of range (fixed deposits must be 2% to 12%), if a senior rate is below the general rate, or if a loan range is upside down.

@@ -131,7 +131,7 @@ export async function refresh(before, { fetch: get = fetch, now = Date.now(), pa
     // A bank with a page of its own is never overwritten from the comparison site when that page fails.
     if (!got && (src || !g2.length)) { failed.push('fd/' + id); continue; }
     const e = copy(was), quiet = first || !was.src; e.c = { g: [], s: [] }; e.a = { g: [], s: [] };
-    let missed = false; const two = got ? await second('fd', id, Object.fromEntries(['g', 's'].flatMap(m => [1, 2, 3].filter(k => got[m][k] != null).map(k => [(m === 's' ? 's_' : '') + FIELD[k], got[m][k]])))) : {};
+    let missed = false; const two = got ? await second('fd', id, Object.fromEntries(['g', 's'].flatMap(m => [0, 1, 2, 3].filter(k => got[m][k] != null).map(k => [(m === 's' ? 's_' : '') + FIELD[k], got[m][k]])))) : {};
     e.v = { g: [], s: [] };
     for (const [m, V, W] of [['g', got?.g || [], g2], ['s', got?.s || [], s2]]) for (let k = 0; k < 4; k++) {
       const v = V[k] ?? (m === 'g' || !got || g2[k] === got.g[k] ? W[k] : undefined), both = V[k] != null && W[k] != null;
@@ -141,6 +141,8 @@ export async function refresh(before, { fetch: get = fetch, now = Date.now(), pa
       e.c[m][k] = e[m][k] !== v ? 0 : both && V[k] === W[k] ? 2 : 1; e.a[m][k] = both && V[k] !== W[k] ? W[k] : null;
       both ? (V[k] === W[k] ? agree++ : differ++) : single++;
     }
+    // The full list of tenures is shown only if it contains the best rate that was accepted above.
+    if (got) { if (got.rows.some(r => r[1] === e.g[0])) e.rows = got.rows; else delete e.rows; }
     const bad = checkDeposit(e);
     if (bad.length) { failed.push('fd/' + id); flagged.push(`fd/${id}: ${bad.join('; ')}`); continue; } // keep the last good snapshot
     if (missed) flagged.push(`fd/${id}: a rate was not found on the page, so the earlier one stays`);
@@ -156,6 +158,7 @@ export async function refresh(before, { fetch: get = fetch, now = Date.now(), pa
       const v = [Math.max(...Object.values(r)), r[1], r[3], r[5]];
       e.g = e.g.map((o, k) => apply('fd', 'post-office', FIELD[k], WHAT[k], o, v[k], null, first)); e.s = [...e.g];
       if (JSON.stringify(e.g) !== JSON.stringify(was.g)) e.at = now;
+      e.rows = Object.entries(r).map(([y, v]) => [y + (y === '1' ? ' year' : ' years'), v, v]);
       Object.assign(e, { src: url, seen: now, ver: now, c: { g: [1, 1, 1, 1], s: [1, 1, 1, 1] }, a: { g: [], s: [] } });
       if (checkDeposit(e).length) failed.push('fd/post-office'); else data.fd['post-office'] = e;
     } else failed.push('fd/post-office');

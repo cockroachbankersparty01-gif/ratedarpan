@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { covers, readDeposits, readComparison, readLowestLoan, readRange, judge, checkDeposit, checkLoan, checkAll, sortRates, isLive, emi, grow, plain } from '../core.mjs';
+import { readTenures, covers, readDeposits, readComparison, readLowestLoan, readRange, judge, checkDeposit, checkLoan, checkAll, sortRates, isLive, emi, grow, plain } from '../core.mjs';
 import { bankPage } from './bank-page.mjs';
 
 test('tenures: only rows that cover the exact term are used', () => {
@@ -41,6 +41,12 @@ test('checks: a jump of more than 2 points waits for a second source or a second
   assert.equal(judge('fd', 5, 7.85).hold, true); assert.equal(judge('fd', 5, 7).use, true);
   assert.equal(judge('fd', 5, 7.85, { second: 7.85 }).use, true); assert.equal(judge('fd', 5, 7.85, { second: 5 }).hold, true);
   assert.equal(judge('fd', 5, 7.85, { heldBefore: 7.85 }).use, true);
+});
+test('tenures: special tenures are kept, other deposits are not, and labels are tidy', () => {
+  const r = (n, g, s, x = '', cap = 'Below ₹3 crore (retail)') => [n, g, s, '–', cap, '14 Dec 2026 ' + x, 'official'];
+  assert.deepEqual(readTenures([r('1 year Callable', '6.45%', '6.95%'), r('1100 days 1100-day Special', '7.00%', '7.50%'), r('36 months < 60 months Callable', '6.50%', '7.00%'), r('36 months < 60 months Callable', '6.50%', '7.00%'),
+    r('400 days Non-callable', '7.90%', '8.40%'), r('5 years Tax saver', '6.85%', '7.35%'), r('1 year', '7.10%', '7.60%', '', '₹3 crore to below ₹5 crore'), r('2 years', '6.90%', '6.40%'), r('Tenure', '6.90%', '7.40%')]),
+  [['1 year', 6.45, 6.95], ['1100 days Special', 7, 7.5], ['36 months to under 60 months', 6.5, 7]]);
 });
 test('checks: a changed rate waits if Gemini read the page differently, unless something else confirms it', () => {
   assert.equal(judge('fd', 6.5, 7, { reader: 6.75 }).hold, true); assert.equal(judge('fd', 6.5, 7, { reader: 7 }).use, true); assert.equal(judge('fd', 6.5, 7, {}).use, true);

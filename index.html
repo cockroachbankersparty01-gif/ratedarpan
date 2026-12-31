@@ -110,12 +110,12 @@ main{padding-top:24px}
 </style>
 <main class="w">
 <section id="v-rates">
- <div class="tools"><div class="seg" id="ten" role="group" aria-label="Tenure"><button data-v="1">1 year</button><button data-v="2">3 years</button><button data-v="3">5 years</button><button data-v="0">Best</button></div>
+ <div class="tools"><div class="seg" id="ten" role="group" aria-label="Tenure"><button data-v="0">Best rate</button><button data-v="1">1 year</button><button data-v="2">3 years</button><button data-v="3">5 years</button></div>
  <input id="q" type="search" placeholder="Search banks" aria-label="Search banks">
  <div class="chips" id="type" role="group" aria-label="Bank type"><button data-v="all">All</button><button data-v="star">Starred</button><button data-v="Public">Public</button><button data-v="Private">Private</button><button data-v="Small finance">Small finance</button><button data-v="NBFC">Finance company</button><button data-v="Foreign">Foreign</button></div></div>
  <div class="card" id="fail" hidden><h2>Rates did not load</h2><p style="margin:8px 0 16px">Check your connection, then try again.</p><button class="pri" id="retry">Try again</button></div><div id="list"></div>
  <div class="card" id="chg" style="margin-top:24px" hidden><h2>Recent changes</h2><div class="hist" id="chgl" style="margin-top:12px"></div></div>
- <p class="note" id="src"></p><p class="note" style="margin-top:8px">Check with the lender before you decide. Tap a lender to log a new rate.</p>
+ <p class="note" id="src"></p><p class="note" style="margin-top:8px">Check with the lender before you decide. Tap a bank or lender for its details.</p>
 </section>
 <section id="v-calculator" hidden>
  <div class="seg" id="cm" role="group" aria-label="Calculator type" style="margin-bottom:16px"><button data-v="fd">Deposit</button><button data-v="loan">Loan EMI</button></div>
@@ -139,6 +139,7 @@ dialog{border:0;padding:24px;background:var(--card);color:var(--ink);width:min(5
 dialog::backdrop{background:#000a}
 dialog a{color:var(--hot)}.dh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:end;padding:12px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:start}th{font-size:14px;color:var(--mute);font-weight:400}
+tr.hi td{font-weight:700;color:var(--hot)}dialog td+td,dialog th+th{padding-inline-start:12px}td:first-child{padding-inline-end:12px}
 dialog h3{font-size:16px;margin:24px 0 12px}.hist p{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 .err{color:var(--err);font-size:14px}
 #toast{position:fixed;z-index:9;left:50%;translate:-50%;bottom:112px;background:var(--btn);color:var(--btnink);border-radius:16px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px)}#toast button{font-weight:700;text-decoration:underline;padding:0 8px}
@@ -148,7 +149,7 @@ dialog h3{font-size:16px;margin:24px 0 12px}.hist p{display:flex;justify-content
 <dialog id="td" aria-labelledby="tn"><div class="dh"><h2 id="tn"></h2><button class="sec" data-close>Close</button></div>
  <p class="s">The five highest rates for each tenure. Tap a bank for its details.</p><div id="top"></div></dialog>
 <dialog id="bd" aria-labelledby="bn"><div class="dh"><h2 id="bn"></h2><button class="sec" data-close>Close</button></div>
- <table><thead><tr><th>Tenure</th><th>General</th><th>Senior</th></tr></thead><tbody id="bt"></tbody></table><p class="s" id="bx" style="margin-top:8px"></p>
+ <table><thead><tr><th>Tenure</th><th>General</th><th>Senior</th></tr></thead><tbody id="bt"></tbody></table><div id="ba"></div><p class="s" id="bx" style="margin-top:8px"></p>
  <button class="pri" id="bcalc" style="width:100%;margin-top:16px">Calculate with this bank</button>
  <h3>Log a rate change</h3><form id="rf" class="form"><label>Depositor<select id="rmode"><option value="g">General</option><option value="s">Senior</option></select></label><label>Tenure<select id="rten"><option value="1">1 year</option><option value="2">3 years</option><option value="3">5 years</option><option value="0">Best of any tenure</option></select></label><label>New rate (%)<input id="rrate" inputmode="decimal" placeholder="6.75"></label><button class="sec" style="align-self:end;min-height:48px">Save rate</button><p class="err full" id="rerr" role="alert"></p></form>
  <div class="hist" id="hist"></div></dialog>
@@ -176,8 +177,9 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const day=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 const show=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const addM=(d,n)=>{const r=new Date(d.getFullYear(),d.getMonth()+n,1);r.setDate(Math.min(d.getDate(),new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r};
-let S={tab:'rates',mode:'g',ten:'1',type:'all',q:'',amt:'1,00,000',bank:'state-bank-of-india',cten:'1',prod:'fd',cm:'fd',lprod:'home',lbank:'state-bank-of-india',lamt:'50,00,000',lyrs:'20',lrate:''};
+let S={tab:'rates',mode:'g',ten:'0',type:'all',q:'',amt:'1,00,000',bank:'state-bank-of-india',cten:'1',prod:'fd',cm:'fd',lprod:'home',lbank:'state-bank-of-india',lamt:'50,00,000',lyrs:'20',lrate:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fd-prefs')||'{}'))}catch(e){}
+if(!S.v){S.v=2;S.ten='0'} // the list now opens on each bank's best rate
 S.q='';if(!L[S.lprod])S.lprod='home';if(S.prod!=='fd'&&!L[S.prod])S.prod='fd';
 const local=!window.claude&&location.protocol!=='file:'||location.hash==='#local';
 let docs=new Map(),store=null,openId=null,loanId=null,editId=null,tt;
@@ -258,6 +260,8 @@ function best(){
 function bank(id,t){openId=id;$('rmode').value=S.mode;$('rten').value=t;$('rrate').value='';$('rerr').textContent='';sheet();$('bd').showModal()}
 $('more').onclick=()=>{best();$('td').showModal();$('td').scrollTop=0};
 $('top').onclick=e=>{const o=e.target.closest('[data-b]');if(o)bank(o.dataset.b,o.dataset.n)};
+// The tenure that pays a bank's best rate, such as 444 days. Empty if the full list has not been read yet or you logged your own rate.
+const bestAt=(b,m)=>{const v=rate(b,m,0),h=(b.rows||[]).filter(r=>r[m==='s'?2:1]===v);return h.length?h[0][0]+(h.length>1?` and ${h.length-1} more`:''):''};
 function fds(){
  const t=+S.ten,sorted=sortRates(B.map(b=>({b,r:rate(b,S.mode,t)})),'high'),{m:max,ties}=lead(sorted);
  $('hlab').textContent=`Highest ${S.mode==='s'?'senior ':''}rate, ${TN[t]}`;$('hnum').textContent=pct(max);
@@ -265,7 +269,7 @@ function fds(){
  $('bars').innerHTML=sorted.map(x=>`<i class="${x.r===max?'b':''}" style="height:${x.r/sorted[0].r*100}%"></i>`).join('');
  const low=sorted.at(-1);$('barcap').textContent=`${B.length-1} banks and the post office, from ${pct(max)} down to ${pct(low.r)}`;$('bars').setAttribute('aria-label',$('barcap').textContent);
  const f=sorted.filter(x=>pass(x.b));
- $('list').innerHTML=f.map(({b,r})=>{const l=logs(b.id,S.mode,t)[0];return`<div class="row"><button class="o" data-b="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${b.t}${l?', was '+pct(l.old):''}</small>${badge(b)}</span><span class="r ${r===max?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
+ $('list').innerHTML=f.map(({b,r})=>{const l=logs(b.id,S.mode,t)[0];return`<div class="row"><button class="o" data-b="${b.id}"><span><b>${esc(b.n)}</b><small>${ab(b)}${b.t}${l?', was '+pct(l.old):''}</small>${!t?`<small style="display:block">${bestAt(b,S.mode)?'For '+esc(bestAt(b,S.mode)):'1 year: '+pct(rate(b,S.mode,1))}</small>`:''}${badge(b)}</span><span class="r ${r===max?'top1':''}">${pct(r)}</span></button><button class="star" data-s="${b.id}" aria-pressed="${starred(b.id)}" aria-label="Star ${esc(b.n)}">${STAR}</button></div>`}).join('')||none();
 }
 function calc(){
  const ln=S.cm==='loan';$('cl').hidden=!ln;$('cf').hidden=ln;
@@ -303,7 +307,8 @@ function deps(){
 }
 function sheet(){
  const b=byId(openId);$('bn').textContent=b.n;
- $('bt').innerHTML=[1,2,3,0].map(t=>`<tr><td>${t?TN[t]:'Best tenure'}</td><td>${pct(rate(b,'g',t))}</td><td>${pct(rate(b,'s',t))}</td></tr>`).join('');
+ $('bt').innerHTML=[0,1,2,3].map(t=>`<tr${t?'':' class="hi"'}><td>${t?TN[t]:'Best rate'}${!t&&bestAt(b,S.mode)?`<small style="display:block">${esc(bestAt(b,S.mode))}</small>`:''}</td><td>${pct(rate(b,'g',t))}</td><td>${pct(rate(b,'s',t))}</td></tr>`).join('');
+ $('ba').innerHTML=b.rows?.length?`<h3>All tenures</h3><table><thead><tr><th>Tenure</th><th>General</th><th>Senior</th></tr></thead><tbody>${b.rows.map(r=>`<tr${r[S.mode==='s'?2:1]===rate(b,S.mode,0)?' class="hi"':''}><td>${esc(r[0])}</td><td>${pct(r[1])}</td><td>${pct(r[2])}</td></tr>`).join('')}</tbody></table>`:'';
  const ok2=[...b.v?.g||[],...b.v?.s||[]].filter(x=>x===1).length,no2=['g','s'].some(m=>(b.v?.[m]||[]).some((x,k)=>x===-1&&b.c?.[m]?.[k]!==2)),n2=[...b.c?.g||[],...b.c?.s||[]].filter(x=>x===2).length,df=['g','s'].flatMap(m=>(b.a?.[m]||[]).map((v,k)=>v?`${k?TN[k]:'best tenure'}${m==='s'?' senior':''} ${pct(v)}`:'').filter(Boolean));
  $('bx').innerHTML=(b.id==='post-office'?'The government sets these rates each quarter. Seniors get the same rate here.':`The best rate is often on a special tenure, such as 444 days.${n2?` ${n2} of these 8 rates also match Paisabazaar.`:''}${ok2?` ${ok2} were also confirmed by a separate Gemini reading.`:''}${no2?' Two readings of this page differed, so confirm with the bank.':''}${df.length?` Paisabazaar shows a different figure for: ${df.join(', ')}.`:''}`)+from(b);
  const h=[...docs].filter(([,d])=>d.kind==='rate'&&!d.prod&&d.bank===openId).sort((a,b)=>b[1].at-a[1].at);

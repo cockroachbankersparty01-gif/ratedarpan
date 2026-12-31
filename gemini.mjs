@@ -49,10 +49,11 @@ async function read(ask, items, fields, task, size) {
   }
   return { out, failed };
 }
-export const readDepositTables = (ask, items, size = 60000) => read(ask, items, ['y1', 'y3', 'y5', 's_y1', 's_y3', 's_y5'],
+export const readDepositTables = (ask, items, size = 60000) => read(ask, items, ['y1', 'y3', 'y5', 's_y1', 's_y3', 's_y5', 'best', 's_best'],
   `These are fixed deposit rate tables of Indian banks: tenure | general rate | senior citizen rate | who it applies to | other notes.
 For each id give the rate for a deposit of exactly 1 year, 3 years and 5 years. y1, y3, y5 are for general customers. s_y1, s_y3, s_y5 are for senior citizens (not super senior).
-Use ordinary callable deposits below 3 crore rupees. Do not use non-callable, tax-saver, green or special scheme rows. Check whether each tenure range includes its end points: "3 years 1 day to 5 years" does not cover 3 years. Exactly 1 year is also 365 days or 12 months: "1 year 1 day" or "366 days" and longer does not cover it. If a row names the exact tenure, use that row.`, size);
+Use ordinary callable deposits below 3 crore rupees. Do not use non-callable, tax-saver, green or special scheme rows. Check whether each tenure range includes its end points: "3 years 1 day to 5 years" does not cover 3 years. Exactly 1 year is also 365 days or 12 months: "1 year 1 day" or "366 days" and longer does not cover it. If a row names the exact tenure, use that row.
+best and s_best are different: the highest general rate and the highest senior citizen rate for any tenure, and here special tenures such as 444 days do count. Still leave out non-callable, tax-saver and green rows, and super senior rates.`, size);
 export const readLoanTables = (ask, items, size = 60000) => read(ask, items, ['min'],
   `These are loan pages of Indian lenders. Each id is one lender and one loan type.
 For each id give min: the lowest interest rate per year that the lender publishes for that loan type now. Do not use past rates, benchmark rates such as MCLR, other lenders' rates, fees or processing charges.`, size);

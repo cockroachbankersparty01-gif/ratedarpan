@@ -42,14 +42,27 @@ export function covers(t, T) {
   return (loOpen ? T > lo + near : T >= lo - near) && (hiOpen ? T < hi - near : T <= hi + near);
 }
 
+// Every ordinary tenure on a bank's page, special tenures included: [tenure, general, senior].
+// A row is left out if it is not for deposits below 3 crore, or its figures cannot be right.
+const CAP = /^(?:below|less than|up to|upto) ₹ ?3(?:\.0+)? ?(?:crore|cr)/i;
+export function readTenures(rows) {
+  const out = [], seen = new Set();
+  for (const c of rows) {
+    const g = num(c[1]), s = num(c[2]);
+    if (c.length < 5 || !g || !s || s < g || s > LIMITS.fd[1] || !c.slice(2).some(x => CAP.test(x)) || /non-callable|tax|green/i.test(c[0] + ' ' + c.slice(2).join(' '))) continue;
+    const name = c[0].replace(/\s*\d+ slabs? at this rate.*/i, '').replace(/\s*\bcallable\b.*/i, '').replace(/\s*<\s*=\s*/g, ' to ').replace(/(\S)\s*<\s*/g, '$1 to under ').replace(/^(\d+ days) \d+[- ]days?\b/i, '$1').replace(/[\s·,(–-]+$/, '').slice(0, 60);
+    const key = [name, g, s].join('|'); if (!/\d/.test(name) || seen.has(key)) continue;
+    seen.add(key); out.push([name, g, s]);
+  }
+  return out;
+}
 // A bank's own fixed deposit page. Returns null if the page does not hold what is expected.
 export function readDeposits(h, now) {
   const t = text(h), rows = table(h);
   const own = rows.find(c => /\(this bank\)/i.test(c[0] || ''))?.slice(1).map(num);
   if (!own?.[0]) return null;
-  const cap = /^(?:below|less than|up to|upto) ₹ ?3(?:\.0+)? ?(?:crore|cr)/i;
   // Ordinary retail deposits only: no large deposits, special schemes, tax-saver or no-withdrawal deposits.
-  const retail = rows.filter(c => c.length >= 5 && num(c[1]) && c.slice(2).some(x => cap.test(x)) && !/non-callable|tax|green|scheme|special/i.test(c[0] + ' ' + c.slice(2).join(' ')));
+  const retail = rows.filter(c => c.length >= 5 && num(c[1]) && c.slice(2).some(x => CAP.test(x)) && !/non-callable|tax|green|scheme|special/i.test(c[0] + ' ' + c.slice(2).join(' ')));
   const n = m => m ? +m[1] : null;
   const g = [n(t.match(/Best general rate (\d+\.\d+)%/i)), own[0], own[2], own[3]], s = [n(t.match(/Best senior rate (\d+\.\d+)%/i)), own[4], null, null];
   const clash = [];
@@ -58,7 +71,7 @@ export function readDeposits(h, now) {
     if (v.length === 1) { if (s[k] && s[k] !== v[0]) clash.push(k); s[k] = v[0]; }
   }
   const repo = t.match(/Repo (\d\.\d\d)% \(([^)]{4,30})\)/);
-  return { g, s, clash, ver: Math.max(0, ...retail.map(c => readDate(c.join(' ').match(/verified (\d{1,2} \w{3,4} \d{4})/)?.[1], now))), repo: repo && { r: +repo[1], t: repo[2] } };
+  return { g, s, clash, rows: readTenures(rows), ver: Math.max(0, ...retail.map(c => readDate(c.join(' ').match(/verified (\d{1,2} \w{3,4} \d{4})/)?.[1], now))), repo: repo && { r: +repo[1], t: repo[2] } };
 }
 // The comparison site's table: bank, highest rate, its tenure, 1, 3 and 5 years.
 export function readComparison(h, names) {
