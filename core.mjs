@@ -12,7 +12,7 @@ export const emi = (p, r, months) => { const i = r / 1200; return i ? p * i * (1
 export const sortRates = (rows, order) => rows.slice().sort((x, y) => (order === 'high' ? y.r - x.r : x.r - y.r) || x.b.n.localeCompare(y.b.n));
 
 // ---- Is this rate from the latest check, or an earlier one that was kept? ----
-export const isLive = (e, updated, now = Date.now()) => !!e.seen && e.seen === updated && now - updated < 48 * 36e5;
+export const isLive = (e, updated, now = Date.now()) => !!e.seen && e.seen === updated && now - updated < 9 * 864e5;
 
 // ---- Reading pages ----
 export const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
@@ -81,9 +81,11 @@ export function readRange(h) { const m = text(h.match(/<title\b[^>]*>([\s\S]*?)<
 // ---- Checks ----
 const good = (v, [lo, hi]) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
 // Decides whether one new figure may replace the old one. It is flagged, not used, after a jump that nothing else confirms.
-export function judge(kind, old, val, { second = null, heldBefore } = {}) {
+export function judge(kind, old, val, { second = null, heldBefore, reader } = {}) {
   if (!good(val, LIMITS[kind])) return { use: false, why: `out of range: ${val}` };
   if (typeof old === 'number' && Math.abs(val - old) > JUMP && second !== val && heldBefore !== val) return { use: false, hold: true, why: `jump from ${old} to ${val}` };
+  // The two readers of the page disagree on a changed rate, and nothing else confirms it.
+  if (typeof reader === 'number' && reader !== val && val !== old && second !== val && heldBefore !== val) return { use: false, hold: true, why: `the rules read ${val} but Gemini read ${reader}` };
   return { use: true };
 }
 export function checkDeposit(e) {

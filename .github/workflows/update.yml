@@ -1,7 +1,7 @@
 name: Update rates
 on:
   schedule:
-    - cron: '37 0 * * *' # every day at 6:07 am India time
+    - cron: '37 0 * * 1,2,3' # Monday 6:07 am India time. Tuesday and Wednesday are backups, skipped if Monday worked
   workflow_dispatch: # the Run workflow button
   push:
     branches: [main]
@@ -24,13 +24,24 @@ jobs:
           node-version: 22
       - name: Test the parser, checks, fallback and sorting
         run: node --test tests/*.test.mjs
+      - name: Is a check due?
+        id: due
+        run: |
+          DAYS=$(node -p "((Date.now()-JSON.parse(require('fs').readFileSync('rates.json')).updated)/864e5).toFixed(2)")
+          RUN=no
+          [ "${{ github.event_name }}" = workflow_dispatch ] && RUN=yes
+          [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%u)" = 1 ] && RUN=yes
+          [ "${{ github.event_name }}" = schedule ] && node -e "process.exit($DAYS>4?0:1)" && RUN=yes
+          echo "Last check was $DAYS days ago. Run now: $RUN"; echo "run=$RUN" >> $GITHUB_OUTPUT
       - name: Fetch and check the latest rates
         id: rates
         continue-on-error: true # the site still goes out with the last good rates
-        if: github.event_name != 'push'
+        if: steps.due.outputs.run == 'yes'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node update.mjs
       - name: Save the new rates
-        if: github.event_name != 'push'
+        if: steps.due.outputs.run == 'yes'
         run: |
           git config user.name rate-bot
           git config user.email rate-bot@users.noreply.github.com

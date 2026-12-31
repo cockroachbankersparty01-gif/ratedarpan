@@ -42,6 +42,10 @@ test('checks: a jump of more than 2 points waits for a second source or a second
   assert.equal(judge('fd', 5, 7.85, { second: 7.85 }).use, true); assert.equal(judge('fd', 5, 7.85, { second: 5 }).hold, true);
   assert.equal(judge('fd', 5, 7.85, { heldBefore: 7.85 }).use, true);
 });
+test('checks: a changed rate waits if Gemini read the page differently, unless something else confirms it', () => {
+  assert.equal(judge('fd', 6.5, 7, { reader: 6.75 }).hold, true); assert.equal(judge('fd', 6.5, 7, { reader: 7 }).use, true); assert.equal(judge('fd', 6.5, 7, {}).use, true);
+  assert.equal(judge('fd', 6.5, 7, { reader: 6.75, second: 7 }).use, true); assert.equal(judge('fd', 7, 7, { reader: 6.75 }).use, true);
+});
 test('checks: senior is never below general, and a loan range is never upside down', () => {
   assert.equal(checkDeposit({ g: [7, 6.5, 6.3, 6], s: [7.5, 7, 6.8, 6.5] }).length, 0);
   assert.match(checkDeposit({ g: [7, 6.5, 6.3, 6], s: [7.5, 6.4, 6.8, 6.5] })[0], /senior/);
@@ -56,7 +60,7 @@ test('sorting: deposits high to low, loans low to high, ties by name, input unto
 });
 test('badge: live only if read in the latest check, and the check is recent', () => {
   const t = NOW; assert.equal(isLive({ seen: t }, t, t + 1), true); assert.equal(isLive({ seen: t - 1 }, t, t + 1), false);
-  assert.equal(isLive({ seen: t }, t, t + 49 * 36e5), false); assert.equal(isLive({}, t, t), false);
+  assert.equal(isLive({ seen: t }, t, t + 10 * 864e5), false); assert.equal(isLive({ seen: t }, t, t + 7 * 864e5), true); assert.equal(isLive({}, t, t), false);
 });
 test('calculators', () => {
   assert.equal(Math.round(grow(100000, 6.5, 12)), 106660); assert.equal(Math.round(emi(5000000, 9.25, 240)), 45793); assert.equal(emi(1200, 0, 12), 100);

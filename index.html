@@ -204,7 +204,7 @@ const lead=so=>{const c=so.filter(x=>recent(x.b)),m=(c[0]||so[0]).r;return{m,tie
 const from=b=>{const site=/ratescan/.test(b.src)?'RateScan, which links to the bank\u2019s own rate page':/paisabazaar/.test(b.src)?'Paisabazaar':'FundMyCampus';return`${badge(b)}${/^https:\/\//.test(b.src||'')?`Source: <a href="${esc(b.src)}">${site}</a>.`:''}${live(b)?'':' This rate could not be rechecked, so confirm it with the lender.'}`};
 function autoNote(){
  const c=auto.updated,d=new Date(c);
- $('auto').textContent=`Last automatic check: ${show(d)}, ${d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}${offline?'. You are seeing a saved copy':''}`;
+ $('auto').textContent=`Checked weekly. Last check: ${show(d)}, ${d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}${offline?'. You are seeing a saved copy':''}`;
  $('repo').textContent=auto.repo?`RBI repo rate: ${pct(auto.repo.r)} (${auto.repo.t}).${Date.now()<Date.UTC(2027,1,5)?' Next decision: 5 Feb 2027.':''}`:'';
  const u=(auto.sources?.[S.prod]||[]).filter(s=>/^https:\/\//.test(s)).slice(0,6);
  $('src').innerHTML=(S.prod==='fd'?'Rates are % a year for deposits under ₹3 crore. ':'Lowest published rates, % a year. Your rate depends on your credit score, income and loan size. ')+'Sources: '+u.map(s=>{let t='link';try{t=new URL(s).hostname.replace(/^www\./,'')}catch(e){}return`<a href="${esc(s)}">${esc(t)}</a>`}).join(', ')+'.';
@@ -278,7 +278,7 @@ function lopts(){const o=L[S.lprod].rows.slice().sort((a,b)=>a.n.localeCompare(b
 function lset(){S.lown=false;lopts();S.lrate=lr(S.lprod,lender(S.lprod,S.lbank)).toFixed(2);$('lprod').value=S.lprod;$('lrate').value=S.lrate;$('lamt').value=S.lamt;$('lyrs').value=S.lyrs}
 function lsheet(){
  const p=L[S.prod],b=lender(S.prod,loanId);if(!b)return;$('ln').textContent=b.n;$('llab').textContent=p.n+', starting rate';$('lnum').textContent=pct(lr(S.prod,b));
- $('linfo').innerHTML=(b.m>b.r?`Published range: ${pct(b.r)} to ${pct(b.m)}. Your rate depends on your profile.`:'This is the lowest published rate. Your offer can be higher.')+(b.c===2?' Paisabazaar shows the same lowest rate.':b.a?` Paisabazaar shows ${pct(b.a)}.`:'')+from(b);
+ $('linfo').innerHTML=(b.m>b.r?`Published range: ${pct(b.r)} to ${pct(b.m)}. Your rate depends on your profile.`:'This is the lowest published rate. Your offer can be higher.')+(b.v===1?' A separate Gemini reading found the same lowest rate.':b.v===-1?' Two readings of this page differed, so confirm with the lender.':'')+(b.c===2?' Paisabazaar shows the same lowest rate.':b.a?` Paisabazaar shows ${pct(b.a)}.`:'')+from(b);
  const h=llogs(S.prod,loanId);$('lhist').innerHTML=h.length?'<h3>Your logged changes</h3>'+h.map(([id,d])=>`<p><span>${show(new Date(d.at))}: ${esc(pct(d.old))} to <b>${esc(pct(d.rate))}</b></span><button class="sec" data-r="${esc(id)}">Remove</button></p>`).join(''):'';
 }
 function deps(){
@@ -293,8 +293,8 @@ function deps(){
 function sheet(){
  const b=byId(openId);$('bn').textContent=b.n;
  $('bt').innerHTML=[1,2,3,0].map(t=>`<tr><td>${t?TN[t]:'Best tenure'}</td><td>${pct(rate(b,'g',t))}</td><td>${pct(rate(b,'s',t))}</td></tr>`).join('');
- const n2=[...b.c?.g||[],...b.c?.s||[]].filter(x=>x===2).length,df=['g','s'].flatMap(m=>(b.a?.[m]||[]).map((v,k)=>v?`${k?TN[k]:'best tenure'}${m==='s'?' senior':''} ${pct(v)}`:'').filter(Boolean));
- $('bx').innerHTML=(b.id==='post-office'?'The government sets these rates each quarter. Seniors get the same rate here.':`The best rate is often on a special tenure, such as 444 days.${n2?` ${n2} of these 8 rates also match Paisabazaar.`:''}${df.length?` Paisabazaar shows a different figure for: ${df.join(', ')}.`:''}`)+from(b);
+ const ok2=[...b.v?.g||[],...b.v?.s||[]].filter(x=>x===1).length,no2=[...b.v?.g||[],...b.v?.s||[]].includes(-1),n2=[...b.c?.g||[],...b.c?.s||[]].filter(x=>x===2).length,df=['g','s'].flatMap(m=>(b.a?.[m]||[]).map((v,k)=>v?`${k?TN[k]:'best tenure'}${m==='s'?' senior':''} ${pct(v)}`:'').filter(Boolean));
+ $('bx').innerHTML=(b.id==='post-office'?'The government sets these rates each quarter. Seniors get the same rate here.':`The best rate is often on a special tenure, such as 444 days.${n2?` ${n2} of these 8 rates also match Paisabazaar.`:''}${ok2?` ${ok2} were also confirmed by a separate Gemini reading.`:''}${no2?' Two readings of this page differed, so confirm with the bank.':''}${df.length?` Paisabazaar shows a different figure for: ${df.join(', ')}.`:''}`)+from(b);
  const h=[...docs].filter(([,d])=>d.kind==='rate'&&!d.prod&&d.bank===openId).sort((a,b)=>b[1].at-a[1].at);
  $('hist').innerHTML=h.length?'<h3>Your logged changes</h3>'+h.map(([id,d])=>`<p><span>${show(new Date(d.at))}, ${d.mode==='s'?'senior':'general'}, ${esc(TN[d.ten])}: ${esc(pct(d.old))} to <b>${esc(pct(d.rate))}</b></span><button class="sec" data-r="${esc(id)}">Remove</button></p>`).join(''):'';
 }
